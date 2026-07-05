@@ -1,0 +1,155 @@
+import { linkPageBySlugQuery } from "@/lib/sanity.queries";
+import { fetchSanityQuery, hasSanityEnv } from "@/lib/sanity.client";
+import type { LinkPage } from "@/types/linkPage";
+
+const mockPages: LinkPage[] = [
+  {
+    title: "The Pace Links",
+    slug: "links",
+    subtitle: "Editorial picks",
+    description: "Entradas principais do universo The Pace com curadoria visual e editorial.",
+    themeColor: "#E96F2F",
+    isActive: true,
+    links: [
+      {
+        label: "Instagram",
+        url: "https://instagram.com",
+        description: "Bastidores, drop de conteudo e comunidade.",
+        isActive: true,
+        order: 1,
+      },
+      {
+        label: "Clube de corrida",
+        url: "/club",
+        description: "Treinos, encontros e calendario.",
+        isActive: true,
+        order: 2,
+      },
+      {
+        label: "Assessoria",
+        url: "/acessoria",
+        description: "Acompanhamento e performance.",
+        isActive: true,
+        order: 3,
+      },
+    ],
+  },
+  {
+    title: "The Pace Club",
+    slug: "club",
+    subtitle: "Community running",
+    description: "Uma pagina dedicada ao clube, aos encontros e ao ritmo coletivo.",
+    themeColor: "#B8FF6A",
+    isActive: true,
+    links: [
+      {
+        label: "Agenda de treinos",
+        url: "https://example.com/agenda",
+        description: "Confira os proximos encontros.",
+        isActive: true,
+        order: 1,
+      },
+      {
+        label: "Local de encontro",
+        url: "https://maps.google.com",
+        description: "Mapa e horario.",
+        isActive: true,
+        order: 2,
+      },
+    ],
+  },
+  {
+    title: "The Pace Assessoria",
+    slug: "acessoria",
+    subtitle: "Training direction",
+    description: "Base provisoria para a pagina de assessoria esportiva.",
+    themeColor: "#7FDBFF",
+    isActive: true,
+    links: [
+      {
+        label: "Conhecer planos",
+        url: "https://example.com/planos",
+        description: "Opcoes de acompanhamento.",
+        isActive: true,
+        order: 1,
+      },
+      {
+        label: "Falar com a equipe",
+        url: "https://wa.me/5500000000000",
+        description: "Contato inicial.",
+        isActive: true,
+        order: 2,
+      },
+    ],
+  },
+];
+
+type SanityLinkPageResult = {
+  title: string;
+  slug: string;
+  subtitle?: string;
+  description?: string;
+  logo?: string;
+  backgroundImage?: string;
+  themeColor?: string;
+  isActive: boolean;
+  links?: Array<{
+    label: string;
+    url: string;
+    description?: string;
+    imageUrl?: string;
+    isActive: boolean;
+    order: number;
+  }>;
+};
+
+function normalizePage(page: LinkPage): LinkPage | null {
+  if (!page.isActive) {
+    return null;
+  }
+
+  return {
+    ...page,
+    links: page.links.filter((link) => link.isActive).sort((a, b) => a.order - b.order),
+  };
+}
+
+function mapSanityPage(result: SanityLinkPageResult): LinkPage | null {
+  const normalized = normalizePage({
+    title: result.title,
+    slug: result.slug,
+    subtitle: result.subtitle,
+    description: result.description,
+    logo: result.logo,
+    backgroundImage: result.backgroundImage,
+    themeColor: result.themeColor,
+    isActive: result.isActive,
+    links: (result.links || []).map((link) => ({
+      label: link.label,
+      url: link.url,
+      description: link.description,
+      imageUrl: link.imageUrl,
+      isActive: link.isActive,
+      order: link.order ?? 999,
+    })),
+  });
+
+  return normalized;
+}
+
+export async function getLinkPage(slug: string): Promise<LinkPage | null> {
+  if (!hasSanityEnv) {
+    const page = mockPages.find((item) => item.slug === slug);
+    return page ? normalizePage(page) : null;
+  }
+
+  const result = await fetchSanityQuery<SanityLinkPageResult | null>(linkPageBySlugQuery, {
+    slug,
+  });
+
+  if (!result) {
+    return null;
+  }
+
+  return mapSanityPage(result);
+}

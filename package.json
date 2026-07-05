@@ -1,0 +1,14 @@
+{
+  "name": "the-pace-running",
+  "private": true,
+  "workspaces": [
+    "web",
+    "studio"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace web run dev",
+    "dev:studio": "npm --workspace studio run dev",
+    "build:web": "npm --workspace web run build",
+    "build:studio": "npm --workspace studio run build"
+  }
+}
