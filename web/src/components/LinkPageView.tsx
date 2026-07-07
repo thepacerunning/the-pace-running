@@ -234,7 +234,7 @@ export function LinkPageView({ page }: LinkPageViewProps) {
             ))}
           </div>
 
-          <p className="mt-5 text-center text-[11px] tracking-[0.24em] text-[var(--muted)] sm:mt-5 sm:text-xs">
+          <p className="mt-5 text-center text-[9px] tracking-[0.24em] text-[var(--muted)] sm:mt-5 sm:text-[10px]">
             © 2026 - Todos os direitos reservados The Pace
           </p>
         </motion.section>
