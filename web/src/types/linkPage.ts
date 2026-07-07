@@ -7,6 +7,12 @@ export type LinkItem = {
   order: number;
 };
 
+export type LinkPageSocialLinks = {
+  instagram?: string;
+  tiktok?: string;
+  youtube?: string;
+};
+
 export type LinkPage = {
   title: string;
   slug: string;
@@ -16,5 +22,6 @@ export type LinkPage = {
   backgroundImage?: string;
   themeColor?: string;
   isActive: boolean;
+  socialLinks?: LinkPageSocialLinks;
   links: LinkItem[];
 };

@@ -10,6 +10,11 @@ const mockPages: LinkPage[] = [
     description: "Entradas principais do universo The Pace com curadoria visual e editorial.",
     themeColor: "#E96F2F",
     isActive: true,
+    socialLinks: {
+      instagram: "https://instagram.com/thepace",
+      tiktok: "https://tiktok.com/@thepace",
+      youtube: "https://youtube.com/@thepace",
+    },
     links: [
       {
         label: "Instagram",
@@ -41,6 +46,9 @@ const mockPages: LinkPage[] = [
     description: "Uma pagina dedicada ao clube, aos encontros e ao ritmo coletivo.",
     themeColor: "#B8FF6A",
     isActive: true,
+    socialLinks: {
+      instagram: "https://instagram.com/thepaceclub",
+    },
     links: [
       {
         label: "Agenda de treinos",
@@ -65,6 +73,10 @@ const mockPages: LinkPage[] = [
     description: "Base provisoria para a pagina de assessoria esportiva.",
     themeColor: "#7FDBFF",
     isActive: true,
+    socialLinks: {
+      instagram: "https://instagram.com/thepaceassessoria",
+      youtube: "https://youtube.com/@thepaceassessoria",
+    },
     links: [
       {
         label: "Conhecer planos",
@@ -93,6 +105,11 @@ type SanityLinkPageResult = {
   backgroundImage?: string;
   themeColor?: string;
   isActive: boolean;
+  socialLinks?: {
+    instagram?: string;
+    tiktok?: string;
+    youtube?: string;
+  };
   links?: Array<{
     label: string;
     url: string;
@@ -124,6 +141,7 @@ function mapSanityPage(result: SanityLinkPageResult): LinkPage | null {
     backgroundImage: result.backgroundImage,
     themeColor: result.themeColor,
     isActive: result.isActive,
+    socialLinks: result.socialLinks,
     links: (result.links || []).map((link) => ({
       label: link.label,
       url: link.url,

@@ -8,6 +8,11 @@ export const linkPageBySlugQuery = /* groq */ `
     "backgroundImage": backgroundImage.asset->url,
     themeColor,
     isActive,
+    socialLinks{
+      instagram,
+      tiktok,
+      youtube
+    },
     links[]{
       label,
       url,

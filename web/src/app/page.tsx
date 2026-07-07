@@ -12,10 +12,16 @@ export default function HomePage() {
             Em breve
           </p>
           <p className="mx-auto max-w-md text-[0.95rem] leading-6 text-[var(--muted)] sm:max-w-xl sm:text-[1.02rem] sm:leading-7">
-            Uma nova experiencia para corrida, comunidade e conteudo esta sendo preparada.
+            Uma nova experiência para corrida, comunidade e conteúdo esta sendo preparada.
           </p>
         </div>
       </section>
+
+      <footer className="pointer-events-none absolute inset-x-0 bottom-5 z-10 px-5 text-center sm:bottom-6 sm:px-6 lg:px-8">
+        <p className="text-[11px] tracking-[0.24em] text-[var(--muted)] sm:text-xs">
+          © 2026 - Todos os direitos reservados The Pace
+        </p>
+      </footer>
     </main>
   );
 }

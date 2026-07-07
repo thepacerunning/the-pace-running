@@ -49,6 +49,32 @@ export const linkPageType = defineType({
       description: "Resumo editorial ou explicação breve sobre a página.",
     }),
     defineField({
+      name: "socialLinks",
+      title: "Redes sociais",
+      type: "object",
+      description: "Ícones exibidos logo abaixo da descrição da página.",
+      fields: [
+        defineField({
+          name: "instagram",
+          title: "Instagram",
+          type: "url",
+          description: "URL completa do perfil no Instagram.",
+        }),
+        defineField({
+          name: "tiktok",
+          title: "TikTok",
+          type: "url",
+          description: "URL completa do perfil no TikTok.",
+        }),
+        defineField({
+          name: "youtube",
+          title: "YouTube",
+          type: "url",
+          description: "URL completa do canal no YouTube.",
+        }),
+      ],
+    }),
+    defineField({
       name: "logo",
       title: "Logo ou imagem de perfil",
       type: "image",

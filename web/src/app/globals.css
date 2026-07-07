@@ -15,12 +15,12 @@
 }
 
 :root[data-theme="light"] {
-  --background: #f2e9dc;
-  --foreground: #1e1711;
-  --muted: rgba(30, 23, 17, 0.72);
-  --line: rgba(30, 23, 17, 0.22);
-  --card: rgba(252, 247, 239, 0.86);
-  --card-strong: rgba(255, 253, 249, 0.98);
+  --background: #edf0f2;
+  --foreground: #0f1113;
+  --muted: rgba(15, 17, 19, 0.62);
+  --line: rgba(15, 17, 19, 0.12);
+  --card: rgba(255, 255, 255, 0.82);
+  --card-strong: rgba(255, 255, 255, 0.96);
   color-scheme: light;
 }
 

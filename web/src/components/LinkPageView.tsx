@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { LinkButton } from "@/components/LinkButton";
+import { SocialIcon, type SocialPlatform } from "@/components/SocialIcon";
 import { ShareButton } from "@/components/ShareButton";
 import { ThemeToggle, type ThemeMode } from "@/components/ThemeToggle";
 import { Toast } from "@/components/Toast";
@@ -113,10 +114,15 @@ export function LinkPageView({ page }: LinkPageViewProps) {
   const background = page.backgroundImage
     ? isDarkTheme
       ? `linear-gradient(180deg, rgba(8,8,8,0.38), rgba(8,8,8,0.92)), url(${page.backgroundImage}) center/cover`
-      : `linear-gradient(180deg, rgba(252,248,241,0.42), rgba(245,238,228,0.92)), url(${page.backgroundImage}) center/cover`
+      : `linear-gradient(180deg, rgba(255,255,255,0.4), rgba(237,240,242,0.94)), url(${page.backgroundImage}) center/cover`
     : isDarkTheme
       ? `radial-gradient(circle at top, ${accentColor}2e, transparent 28%), linear-gradient(180deg, #111111 0%, #080808 100%)`
-      : `radial-gradient(circle at top, ${accentColor}1e, transparent 26%), radial-gradient(circle at bottom right, rgba(30,30,30,0.06), transparent 30%), linear-gradient(180deg, #f6efe3 0%, #efe5d6 52%, #e8dcc9 100%)`;
+      : `radial-gradient(circle at top, ${accentColor}14, transparent 24%), radial-gradient(circle at bottom right, rgba(15,17,19,0.05), transparent 28%), linear-gradient(180deg, #f8fafb 0%, #edf0f2 54%, #e3e7ea 100%)`;
+  const socialEntries = ([
+    ["instagram", page.socialLinks?.instagram],
+    ["tiktok", page.socialLinks?.tiktok],
+    ["youtube", page.socialLinks?.youtube],
+  ] as const).filter(([, url]) => Boolean(url)) as Array<[SocialPlatform, string]>;
 
   return (
     <main className="relative min-h-screen overflow-hidden">
@@ -148,19 +154,37 @@ export function LinkPageView({ page }: LinkPageViewProps) {
 
           <div className="mb-5 flex flex-col items-center text-center sm:mb-6">
             <div
-              className="mb-3 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-[var(--line)] bg-[var(--card-strong)] sm:mb-4 sm:h-28 sm:w-28"
-              style={{ boxShadow: `0 0 0 12px ${accentColor}10` }}
+              className="relative mb-4 flex h-24 w-24 items-center justify-center rounded-full sm:mb-5 sm:h-32 sm:w-32"
+              style={{
+                background: isDarkTheme
+                  ? `radial-gradient(circle at 30% 30%, ${accentColor}22, transparent 62%), linear-gradient(180deg, color-mix(in srgb, var(--card-strong) 94%, white 6%) 0%, var(--card) 100%)`
+                  : `radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(255,255,255,0.82) 58%, rgba(15,17,19,0.02) 100%)`,
+                boxShadow: isDarkTheme
+                  ? `0 0 0 1px ${accentColor}22 inset, 0 0 0 10px ${accentColor}0f, 0 20px 38px rgba(0,0,0,0.12)`
+                  : `0 0 0 1px rgba(15,17,19,0.08) inset, 0 0 0 9px rgba(255,255,255,0.88), 0 18px 34px rgba(15,17,19,0.08)`,
+              }}
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[7px] rounded-full border border-[var(--line)] opacity-90"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[12px] rounded-full"
+                style={{ boxShadow: `0 0 0 1px ${accentColor}18 inset` }}
+              />
               {page.logo ? (
-                <Image
-                  src={page.logo}
-                  alt={page.title}
-                  width={112}
-                  height={112}
-                  className="h-full w-full object-cover"
-                />
+                <div className="relative z-[1] h-[68px] w-[68px] overflow-hidden rounded-full bg-[var(--card-strong)] shadow-[0_10px_22px_rgba(0,0,0,0.12)] sm:h-[92px] sm:w-[92px]">
+                  <Image
+                    src={page.logo}
+                    alt={page.title}
+                    width={112}
+                    height={112}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
               ) : (
-                <span className="font-[var(--font-display)] text-xl uppercase tracking-[0.22em] text-[var(--foreground)] sm:text-2xl">
+                <span className="relative z-[1] font-[var(--font-display)] text-xl uppercase tracking-[0.22em] text-[var(--foreground)] sm:text-2xl">
                   TP
                 </span>
               )}
@@ -177,6 +201,25 @@ export function LinkPageView({ page }: LinkPageViewProps) {
                 {page.description}
               </p>
             ) : null}
+
+            {socialEntries.length ? (
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:mt-4 sm:gap-3">
+                {socialEntries.map(([platform, url]) => (
+                  <a
+                    key={platform}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Abrir ${platform}`}
+                    title={`Abrir ${platform}`}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card-strong)] text-[var(--foreground)] shadow-[0_8px_18px_rgba(0,0,0,0.08)] transition hover:-translate-y-0.5 hover:border-[color:var(--foreground)]/22 hover:bg-[var(--card)]"
+                    style={{ boxShadow: `0 0 0 1px ${accentColor}18 inset` }}
+                  >
+                    <SocialIcon platform={platform} className="h-[18px] w-[18px]" />
+                  </a>
+                ))}
+              </div>
+            ) : null}
           </div>
 
           <div className="space-y-2.5 rounded-[1.45rem] bg-[var(--card-strong)]/30 p-1.5 sm:space-y-3 sm:rounded-[1.65rem] sm:p-2">
@@ -190,6 +233,10 @@ export function LinkPageView({ page }: LinkPageViewProps) {
               />
             ))}
           </div>
+
+          <p className="mt-5 text-center text-[11px] tracking-[0.24em] text-[var(--muted)] sm:mt-5 sm:text-xs">
+            © 2026 - Todos os direitos reservados The Pace
+          </p>
         </motion.section>
       </div>
 
