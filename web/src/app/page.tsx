@@ -1,27 +1,59 @@
-import { LogoLoading } from "@/components/LogoLoading";
+import { access } from "node:fs/promises";
+import path from "node:path";
 
-export default function HomePage() {
+import { AboutSection } from "@/components/home/AboutSection";
+import { BenefitsSection } from "@/components/home/BenefitsSection";
+import { ExperiencesSection } from "@/components/home/ExperiencesSection";
+import { FaqSection } from "@/components/home/FaqSection";
+import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+import { GallerySection } from "@/components/home/GallerySection";
+import { HeroSection } from "@/components/home/HeroSection";
+import { HomeFooter } from "@/components/home/HomeFooter";
+import { HomeNavbar } from "@/components/home/HomeNavbar";
+import { ManifestoSection } from "@/components/home/ManifestoSection";
+import { PlansSection } from "@/components/home/PlansSection";
+import { StatsSection } from "@/components/home/StatsSection";
+import { galleryItems, heroImages } from "@/components/home/homeData";
+
+async function filterExistingPublicFiles(paths: string[]) {
+  const checks = await Promise.all(
+    paths.map(async (filePath) => {
+      try {
+        await access(path.join(process.cwd(), "public", filePath.replace(/^\//, "")));
+        return filePath;
+      } catch {
+        return null;
+      }
+    }),
+  );
+
+  return checks.filter((item): item is string => Boolean(item));
+}
+
+export default async function HomePage() {
+  const [availableHeroImages, availableGalleryImages] = await Promise.all([
+    filterExistingPublicFiles(heroImages),
+    filterExistingPublicFiles(galleryItems.map((item) => item.image).filter((image): image is string => Boolean(image))),
+  ]);
+
   return (
-    <main className="relative flex min-h-screen items-start justify-center overflow-hidden px-5 pt-[9vh] pb-10 sm:px-6 sm:pt-[11vh] lg:items-center lg:px-8 lg:pt-0">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05),transparent_48%)]" />
-      <div className="absolute inset-x-0 top-[16%] h-56 bg-[radial-gradient(circle_at_center,rgba(233,111,47,0.12),transparent_68%)] blur-3xl" />
-      <section className="relative z-10 flex w-full max-w-2xl flex-col items-center gap-7 text-center sm:gap-8">
-        <LogoLoading />
-        <div className="space-y-3 sm:space-y-4">
-          <p className="font-[var(--font-display)] text-[2.15rem] uppercase tracking-[0.22em] text-[var(--foreground)] sm:text-[3rem]">
-            Em breve
-          </p>
-          <p className="mx-auto max-w-md text-[0.95rem] leading-6 text-[var(--muted)] sm:max-w-xl sm:text-[1.02rem] sm:leading-7">
-            Uma nova experiência para corrida, comunidade e conteúdo esta sendo preparada.
-          </p>
-        </div>
-      </section>
+    <main className="home-page relative min-h-screen overflow-x-hidden bg-[#050505] text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(155,224,0,0.14),transparent_32%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-[18rem] h-[32rem] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_58%)] blur-3xl" />
 
-      <footer className="pointer-events-none absolute inset-x-0 bottom-5 z-10 px-5 text-center sm:bottom-6 sm:px-6 lg:px-8">
-        <p className="text-[11px] tracking-[0.24em] text-[var(--muted)] sm:text-xs">
-          © 2026 - Todos os direitos reservados The Pace
-        </p>
-      </footer>
+      <HomeNavbar />
+
+      <HeroSection images={availableHeroImages} />
+      <AboutSection />
+      <StatsSection />
+      <BenefitsSection />
+      <ExperiencesSection />
+      <PlansSection />
+      <ManifestoSection />
+      <GallerySection images={availableGalleryImages} />
+      <FaqSection />
+      <FinalCtaSection />
+      <HomeFooter />
     </main>
   );
 }
