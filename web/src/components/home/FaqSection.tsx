@@ -34,7 +34,7 @@ export function FaqSection() {
                     onClick={() => setOpenIndex(open ? null : index)}
                     className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--pace-neon)] sm:px-6 sm:py-5"
                   >
-                    <span className="text-sm font-semibold text-white sm:text-base">{item.question}</span>
+                    <span className="font-heading text-sm font-semibold uppercase tracking-[0.03em] text-white sm:text-base">{item.question}</span>
                     <ChevronDown
                       className={`h-5 w-5 shrink-0 text-[var(--pace-neon)] transition ${open ? "rotate-180" : ""}`}
                     />
@@ -48,7 +48,7 @@ export function FaqSection() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.24 }}
                       >
-                        <p className="px-5 pb-5 text-sm leading-7 text-white/62 sm:px-6">
+                        <p className="font-body px-5 pb-5 text-sm leading-7 text-white/62 sm:px-6">
                           {item.answer}
                         </p>
                       </motion.div>

@@ -20,13 +20,13 @@ export function SectionHeader({
 
   return (
     <Reveal className={`flex flex-col gap-4 ${alignment}`}>
-      <span className="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.28em] text-[var(--pace-neon)]">
+      <span className="font-heading inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[var(--pace-neon)]">
         {badge}
       </span>
-      <h2 className="font-[var(--font-display)] text-3xl uppercase tracking-[0.08em] text-white sm:text-4xl lg:text-[3.2rem]">
+      <h2 className="font-heading text-3xl uppercase tracking-[0.06em] text-white sm:text-4xl lg:text-[3.2rem]">
         {title}
       </h2>
-      <p className="text-sm leading-7 text-white/68 sm:text-base">{description}</p>
+      <p className="font-body text-sm leading-7 text-white/68 sm:text-base">{description}</p>
     </Reveal>
   );
 }

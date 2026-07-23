@@ -27,7 +27,7 @@ export function HomeNavbar() {
           setActiveHash(`#${visible.target.id}`);
         }
       },
-      { threshold: [0.35, 0.6], rootMargin: "-20% 0px -55% 0px" },
+      { threshold: [0.28, 0.48, 0.68], rootMargin: "-18% 0px -58% 0px" },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -35,32 +35,44 @@ export function HomeNavbar() {
   }, []);
 
   useEffect(() => {
-    const closeMenu = () => setOpen(false);
-    window.addEventListener("hashchange", closeMenu);
-    return () => window.removeEventListener("hashchange", closeMenu);
+    if (window.location.hash) {
+      setActiveHash(window.location.hash);
+    }
   }, []);
 
+  const handleNavClick = (href: string) => {
+    setActiveHash(href);
+    setOpen(false);
+  };
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
-      <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-black/55 px-4 py-3 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:px-5">
-        <Link href="#inicio" className="flex items-center gap-3 rounded-full pr-2 outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)]">
-          <div className="relative h-10 w-10 overflow-hidden rounded-full border border-white/10 bg-black/80 shadow-[0_0_35px_rgba(155,224,0,0.16)]">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6 sm:pt-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-black/55 px-4 py-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:px-5 sm:py-3">
+        <Link
+          href="#inicio"
+          onClick={() => handleNavClick("#inicio")}
+          className="flex items-center gap-3 rounded-full pr-2 outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)]"
+        >
+          <div className="relative h-9 w-9 overflow-hidden rounded-full border border-white/10 bg-black/80 shadow-[0_0_35px_rgba(155,224,0,0.16)] sm:h-10 sm:w-10">
             <Image
               src="/the-pace-mark.png"
               alt="The Pace Running"
               fill
-              sizes="40px"
+              sizes="(max-width: 639px) 36px, 40px"
               className="object-cover"
             />
           </div>
           <div className="hidden sm:block">
-            <p className="font-[var(--font-display)] text-sm uppercase tracking-[0.24em] text-white">
+            <p className="font-heading text-sm uppercase tracking-[0.2em] text-white">
               The Pace
             </p>
-            <p className="text-[0.68rem] uppercase tracking-[0.28em] text-white/45">
+            <p className="font-heading text-[0.68rem] uppercase tracking-[0.2em] text-white/45">
               Running club
             </p>
           </div>
+          <p className="font-heading text-[0.66rem] uppercase tracking-[0.16em] text-white/48 sm:hidden">
+            Running Club
+          </p>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
@@ -71,8 +83,11 @@ export function HomeNavbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-4 py-2 text-sm transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] ${
-                  active ? "bg-white/10 text-white" : "text-white/68"
+                onClick={() => handleNavClick(item.href)}
+                className={`font-heading rounded-full px-4 py-2 text-sm font-semibold uppercase tracking-[0.04em] transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] ${
+                  active
+                    ? "border border-[var(--pace-neon)]/18 bg-white/10 text-white shadow-[inset_0_0_0_1px_rgba(155,224,0,0.12)]"
+                    : "text-white/68"
                 }`}
               >
                 {item.label}
@@ -84,7 +99,7 @@ export function HomeNavbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/nossos-links"
-            className="hidden cursor-pointer rounded-full border border-[var(--pace-neon)]/55 bg-[var(--pace-neon)] px-4 py-2 text-sm font-semibold text-black transition hover:shadow-[0_0_22px_rgba(155,224,0,0.28)] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] sm:inline-flex"
+            className="font-heading hidden cursor-pointer rounded-full border border-[var(--pace-neon)]/55 bg-[var(--pace-neon)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.04em] !text-black transition hover:-translate-y-0.5 hover:shadow-[0_0_22px_rgba(155,224,0,0.28)] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] sm:inline-flex"
           >
             Quero fazer parte
           </Link>
@@ -93,7 +108,7 @@ export function HomeNavbar() {
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 p-3 text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] lg:hidden"
+            className="inline-flex cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 p-2.5 text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -116,11 +131,13 @@ export function HomeNavbar() {
                 return (
                   <Link
                     key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className={`rounded-2xl px-4 py-3 text-sm transition ${
-                  active ? "bg-white/10 text-white" : "text-white/72 hover:bg-white/5 hover:text-white"
-                }`}
+                    href={item.href}
+                    onClick={() => handleNavClick(item.href)}
+                    className={`font-heading rounded-2xl px-4 py-3 text-sm font-semibold uppercase tracking-[0.04em] transition ${
+                      active
+                        ? "border border-[var(--pace-neon)]/18 bg-white/10 text-white shadow-[inset_0_0_0_1px_rgba(155,224,0,0.12)]"
+                        : "text-white/72 hover:bg-white/5 hover:text-white"
+                    }`}
                   >
                     {item.label}
                   </Link>
@@ -129,7 +146,7 @@ export function HomeNavbar() {
               <Link
                 href="/nossos-links"
                 onClick={() => setOpen(false)}
-                className="mt-2 rounded-2xl border border-[var(--pace-neon)]/55 bg-[var(--pace-neon)] px-4 py-3 text-sm font-semibold text-black"
+                className="font-heading mt-2 cursor-pointer rounded-2xl border border-[var(--pace-neon)]/55 bg-[var(--pace-neon)] px-4 py-3 text-sm font-semibold uppercase tracking-[0.04em] !text-black"
               >
                 Quero fazer parte
               </Link>

@@ -1,0 +1,101 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+const STORAGE_KEY = "the-pace-audio-enabled";
+const AUDIO_SRC = "/audio/the-pace-background-track.mp3";
+const DEFAULT_VOLUME = 0.2;
+
+export function AudioControl() {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+
+    if (!audio) {
+      return;
+    }
+
+    setIsMounted(true);
+    audio.volume = DEFAULT_VOLUME;
+
+    const handlePlay = () => setIsPlaying(true);
+    const handlePause = () => setIsPlaying(false);
+
+    audio.addEventListener("play", handlePlay);
+    audio.addEventListener("pause", handlePause);
+
+    const storedPreference = window.localStorage.getItem(STORAGE_KEY);
+
+    if (storedPreference === "false") {
+      setIsPlaying(false);
+    } else {
+      void audio.play().catch(() => {
+        setIsPlaying(false);
+      });
+    }
+
+    return () => {
+      audio.removeEventListener("play", handlePlay);
+      audio.removeEventListener("pause", handlePause);
+    };
+  }, []);
+
+  const toggleAudio = async () => {
+    const audio = audioRef.current;
+
+    if (!audio) {
+      return;
+    }
+
+    if (!audio.paused) {
+      audio.pause();
+      window.localStorage.setItem(STORAGE_KEY, "false");
+      return;
+    }
+
+    audio.volume = DEFAULT_VOLUME;
+
+    try {
+      await audio.play();
+      window.localStorage.setItem(STORAGE_KEY, "true");
+    } catch {
+      setIsPlaying(false);
+    }
+  };
+
+  return (
+    <>
+      <audio ref={audioRef} src={AUDIO_SRC} preload="metadata" loop />
+      <button
+        type="button"
+        onClick={() => void toggleAudio()}
+        aria-label={isPlaying ? "Pausar trilha sonora" : "Tocar trilha sonora"}
+        style={{
+          right: "max(1rem, calc(env(safe-area-inset-right, 0px) + 1rem))",
+          bottom: "max(1rem, calc(env(safe-area-inset-bottom, 0px) + 1rem))",
+        }}
+        className="group fixed z-[70] inline-flex cursor-pointer items-center gap-3 rounded-full border border-white/12 bg-black/55 px-4 py-3 text-white shadow-[0_18px_40px_rgba(0,0,0,0.3)] backdrop-blur-xl transition hover:border-white/20 hover:bg-black/66 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] sm:px-4.5 sm:py-3.5"
+      >
+        <span
+          className={`audio-bars ${isPlaying ? "audio-bars-active" : ""}`}
+          aria-hidden="true"
+        >
+          <span />
+          <span />
+          <span />
+          <span />
+        </span>
+        <span
+          className={`font-heading text-[0.68rem] font-semibold uppercase tracking-[0.18em] ${
+            isPlaying ? "text-[var(--pace-neon)]" : "text-white/76"
+          }`}
+        >
+          {isMounted && isPlaying ? "SOM ON" : "SOM OFF"}
+        </span>
+      </button>
+    </>
+  );
+}

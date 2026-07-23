@@ -1,34 +1,17 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  Activity,
   ArrowUpRight,
   Camera,
   CircleHelp,
   Coffee,
   Compass,
-  Handshake,
-  HeartPulse,
   ImageIcon,
   PlayCircle,
-  Sparkles,
-  Users,
 } from "lucide-react";
 
 export type NavItem = {
   href: string;
   label: string;
-};
-
-export type StatItem = {
-  eyebrow: string;
-  title: string;
-  description: string;
-};
-
-export type BenefitItem = {
-  icon: LucideIcon;
-  title: string;
-  description: string;
 };
 
 export type ExperienceItem = {
@@ -67,67 +50,7 @@ export const navItems: NavItem[] = [
   { href: "#faq", label: "FAQ" },
 ];
 
-export const heroImages = [
-  "/images/the_pace_eventos/paisagem/IMG_9337.jpg",
-  "/images/the_pace_eventos/paisagem/DSC_0872.jpg",
-  "/images/the_pace_eventos/paisagem/DSC_0866.jpg",
-];
-
-export const stats: StatItem[] = [
-  {
-    eyebrow: "Comunidade em movimento",
-    title: "Pessoas conectadas pelo mesmo ritmo",
-    description: "Encontros, conversas e uma energia que continua mesmo depois do treino.",
-  },
-  {
-    eyebrow: "Treinos coletivos",
-    title: "Rotina com constância e presença",
-    description: "Corridas, cafés, resenhas e ativações que criam hábito de um jeito leve.",
-  },
-  {
-    eyebrow: "Experiências presenciais",
-    title: "A cidade como extensão da pista",
-    description: "Percursos, marcas parceiras e momentos pensados para quem vive o running club.",
-  },
-  {
-    eyebrow: "Conteúdo e conexão",
-    title: "Muito além do pace",
-    description: "Histórias, registros e curadoria para manter a comunidade próxima todos os dias.",
-  },
-];
-
-export const benefits: BenefitItem[] = [
-  {
-    icon: Users,
-    title: "Comunidade real",
-    description: "Pessoas com ritmos diferentes e a mesma vontade de viver a corrida de forma coletiva.",
-  },
-  {
-    icon: Activity,
-    title: "Treinos em grupo",
-    description: "Encontros que ajudam a criar constância, disciplina e prazer em correr junto.",
-  },
-  {
-    icon: Sparkles,
-    title: "Experiências exclusivas",
-    description: "Eventos, ativações e collabs pensadas para deixar a corrida mais memorável.",
-  },
-  {
-    icon: Camera,
-    title: "Fotos e registros",
-    description: "A comunidade também se encontra nas imagens, nos detalhes e nas memórias compartilhadas.",
-  },
-  {
-    icon: Handshake,
-    title: "Parceiros e benefícios",
-    description: "Conexão com marcas e iniciativas alinhadas ao estilo de vida da The Pace.",
-  },
-  {
-    icon: HeartPulse,
-    title: "Motivação para manter constância",
-    description: "Quando a experiência é boa, voltar a correr deixa de depender só da disciplina.",
-  },
-];
+export const heroImage = "/images/the_pace_eventos/paisagem/DSC_0872.jpg";
 
 export const experiences: ExperienceItem[] = [
   {

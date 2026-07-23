@@ -156,18 +156,23 @@ function mapSanityPage(result: SanityLinkPageResult): LinkPage | null {
 }
 
 export async function getLinkPage(slug: string): Promise<LinkPage | null> {
+  const mockPage = mockPages.find((item) => item.slug === slug);
+
   if (!hasSanityEnv) {
-    const page = mockPages.find((item) => item.slug === slug);
-    return page ? normalizePage(page) : null;
+    return mockPage ? normalizePage(mockPage) : null;
   }
 
-  const result = await fetchSanityQuery<SanityLinkPageResult | null>(linkPageBySlugQuery, {
-    slug,
-  });
+  try {
+    const result = await fetchSanityQuery<SanityLinkPageResult | null>(linkPageBySlugQuery, {
+      slug,
+    });
 
-  if (!result) {
-    return null;
+    if (!result) {
+      return mockPage ? normalizePage(mockPage) : null;
+    }
+
+    return mapSanityPage(result);
+  } catch {
+    return mockPage ? normalizePage(mockPage) : null;
   }
-
-  return mapSanityPage(result);
 }

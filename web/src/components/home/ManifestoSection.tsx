@@ -15,8 +15,8 @@ export function ManifestoSection() {
     <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="mx-auto max-w-7xl overflow-hidden rounded-[2.25rem] border border-white/10 bg-[radial-gradient(circle_at_top,rgba(155,224,0,0.12),transparent_30%),linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.03))] p-6 shadow-[0_24px_90px_rgba(0,0,0,0.28)] sm:p-8 lg:p-10">
         <Reveal className="max-w-3xl">
-          <p className="text-[0.68rem] uppercase tracking-[0.28em] text-[var(--pace-neon)]">Manifesto</p>
-          <h2 className="mt-4 font-[var(--font-display)] text-3xl uppercase tracking-[0.08em] text-white sm:text-4xl lg:text-[3.3rem]">
+          <p className="font-heading text-[0.68rem] uppercase tracking-[0.24em] text-[var(--pace-neon)]">Manifesto</p>
+          <h2 className="font-heading mt-4 text-3xl uppercase tracking-[0.06em] text-white sm:text-4xl lg:text-[3.3rem]">
             A corrida como ponto de partida.
           </h2>
         </Reveal>
@@ -24,7 +24,7 @@ export function ManifestoSection() {
         <div className="mt-8 grid gap-5 lg:grid-cols-[1fr_0.92fr]">
           <div className="space-y-4">
             <Reveal className="rounded-[1.8rem] border border-white/8 bg-black/26 p-6">
-              <p className="text-base leading-8 text-white/72 sm:text-lg">
+              <p className="font-body text-base leading-8 text-white/72 sm:text-lg">
                 A The Pace acredita que correr junto muda a forma como a gente ocupa a cidade, fortalece vínculos e cria novas narrativas para o cotidiano. Não é só sobre pace, planilha ou performance. É sobre presença, constância e pertencimento.
               </p>
             </Reveal>
@@ -37,7 +37,7 @@ export function ManifestoSection() {
                   duration={0.48}
                   className="rounded-[1.6rem] border border-white/8 bg-white/[0.04] p-5"
                 >
-                  <p className="font-[var(--font-display)] text-[1.15rem] uppercase tracking-[0.08em] text-white/90">
+                  <p className="font-heading text-[1.15rem] uppercase tracking-[0.06em] text-white/90">
                     {quote}
                   </p>
                 </Reveal>
@@ -58,7 +58,7 @@ export function ManifestoSection() {
               <div className="absolute inset-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]" />
               <div className="absolute left-6 top-6 h-24 w-24 rounded-full bg-[var(--pace-neon)]/12 blur-3xl" />
               <div className="absolute bottom-0 p-6 sm:p-7">
-                <p className="max-w-sm font-[var(--font-display)] text-[1.2rem] uppercase tracking-[0.08em] text-white sm:text-[1.45rem]">
+                <p className="font-heading max-w-sm text-[1.2rem] uppercase tracking-[0.06em] text-white sm:text-[1.45rem]">
                   A corrida abre o caminho. As conexões fazem o resto.
                 </p>
               </div>

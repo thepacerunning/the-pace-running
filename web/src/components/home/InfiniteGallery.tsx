@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
 
 type GalleryFrame = {
   title: string;
@@ -26,11 +23,9 @@ function GalleryTrack({
     <div className="overflow-hidden">
       <div className={`flex w-max gap-4 ${reverse ? "gallery-marquee-reverse" : "gallery-marquee"}`}>
         {looped.map((item, index) => (
-          <motion.div
+          <div
             key={`${item.title}-${index}`}
-            whileHover={{ y: -4, scale: 1.02 }}
-            transition={{ duration: 0.25 }}
-            className="group relative h-[14rem] w-[16.5rem] shrink-0 cursor-pointer overflow-hidden rounded-[1.8rem] border border-white/10 bg-white/[0.04] shadow-[0_18px_60px_rgba(0,0,0,0.22)] sm:h-[16rem] sm:w-[19rem] lg:h-[18rem] lg:w-[22rem]"
+            className="group relative h-[14rem] w-[16.5rem] shrink-0 cursor-pointer overflow-hidden rounded-[1.8rem] border border-white/10 bg-white/[0.04] shadow-[0_18px_60px_rgba(0,0,0,0.22)] transition-transform duration-300 hover:-translate-y-1 sm:h-[16rem] sm:w-[19rem] lg:h-[18rem] lg:w-[22rem]"
           >
             {item.image ? (
               <Image
@@ -45,12 +40,12 @@ function GalleryTrack({
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/78 via-black/18 to-transparent" />
             <div className="absolute bottom-0 p-5">
-              <p className="font-[var(--font-display)] text-[1.05rem] uppercase tracking-[0.06em] text-white">
+              <p className="font-heading text-[1.05rem] uppercase tracking-[0.05em] text-white">
                 {item.title}
               </p>
-              <p className="mt-2 max-w-xs text-sm leading-6 text-white/62">{item.subtitle}</p>
+              <p className="font-body mt-2 max-w-xs text-sm leading-6 text-white/62">{item.subtitle}</p>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>

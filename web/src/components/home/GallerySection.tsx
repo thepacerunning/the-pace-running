@@ -34,7 +34,7 @@ export function GallerySection({ images }: GallerySectionProps) {
             href="https://thepacerunning.pixieset.com/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition hover:border-[var(--pace-neon)]/35 hover:text-[var(--pace-neon)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)]"
+            className="font-heading inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-5 py-3 text-sm font-semibold uppercase tracking-[0.04em] text-white transition hover:border-[var(--pace-neon)]/35 hover:text-[var(--pace-neon)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)]"
           >
             Ver fotos dos eventos
             <ArrowUpRight className="h-4 w-4" />

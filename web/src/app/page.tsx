@@ -2,6 +2,7 @@ import { access } from "node:fs/promises";
 import path from "node:path";
 
 import { AboutSection } from "@/components/home/AboutSection";
+import { AudioControl } from "@/components/home/AudioControl";
 import { BenefitsSection } from "@/components/home/BenefitsSection";
 import { ExperiencesSection } from "@/components/home/ExperiencesSection";
 import { FaqSection } from "@/components/home/FaqSection";
@@ -12,8 +13,8 @@ import { HomeFooter } from "@/components/home/HomeFooter";
 import { HomeNavbar } from "@/components/home/HomeNavbar";
 import { ManifestoSection } from "@/components/home/ManifestoSection";
 import { PlansSection } from "@/components/home/PlansSection";
-import { StatsSection } from "@/components/home/StatsSection";
-import { galleryItems, heroImages } from "@/components/home/homeData";
+import { VideoRitualSection } from "@/components/home/VideoRitualSection";
+import { galleryItems, heroImage } from "@/components/home/homeData";
 
 async function filterExistingPublicFiles(paths: string[]) {
   const checks = await Promise.all(
@@ -31,8 +32,8 @@ async function filterExistingPublicFiles(paths: string[]) {
 }
 
 export default async function HomePage() {
-  const [availableHeroImages, availableGalleryImages] = await Promise.all([
-    filterExistingPublicFiles(heroImages),
+  const [availableHeroImage, availableGalleryImages] = await Promise.all([
+    filterExistingPublicFiles([heroImage]),
     filterExistingPublicFiles(galleryItems.map((item) => item.image).filter((image): image is string => Boolean(image))),
   ]);
 
@@ -43,10 +44,10 @@ export default async function HomePage() {
 
       <HomeNavbar />
 
-      <HeroSection images={availableHeroImages} />
+      <HeroSection image={availableHeroImage[0] ?? null} />
       <AboutSection />
-      <StatsSection />
       <BenefitsSection />
+      <VideoRitualSection />
       <ExperiencesSection />
       <PlansSection />
       <ManifestoSection />
@@ -54,6 +55,7 @@ export default async function HomePage() {
       <FaqSection />
       <FinalCtaSection />
       <HomeFooter />
+      <AudioControl />
     </main>
   );
 }

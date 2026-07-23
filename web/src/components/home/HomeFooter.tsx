@@ -20,22 +20,22 @@ export function HomeFooter() {
               />
             </div>
             <div>
-              <p className="font-[var(--font-display)] text-sm uppercase tracking-[0.24em] text-white">
+              <p className="font-heading text-sm uppercase tracking-[0.2em] text-white">
                 The Pace Running
               </p>
-              <p className="text-xs text-white/48">Running club, comunidade e experiências.</p>
+              <p className="font-body text-xs text-white/48">Running club, comunidade e experiências.</p>
             </div>
           </div>
         </div>
 
         <div>
-          <p className="text-[0.7rem] uppercase tracking-[0.28em] text-[var(--pace-neon)]">Links rápidos</p>
+          <p className="font-heading text-[0.7rem] uppercase tracking-[0.24em] text-[var(--pace-neon)]">Links rápidos</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {footerLinks.map((item) => (
               <Link
                 key={`${item.href}-${item.label}`}
                 href={item.href}
-                className="rounded-full border border-white/10 px-3 py-2 text-sm text-white/66 transition hover:border-[var(--pace-neon)]/25 hover:text-white"
+                className="font-heading rounded-full border border-white/10 px-3 py-2 text-sm uppercase tracking-[0.04em] text-white/66 transition hover:border-[var(--pace-neon)]/25 hover:text-white"
               >
                 {item.label}
               </Link>
@@ -44,7 +44,7 @@ export function HomeFooter() {
         </div>
 
         <div>
-          <p className="text-[0.7rem] uppercase tracking-[0.28em] text-[var(--pace-neon)]">Canais</p>
+          <p className="font-heading text-[0.7rem] uppercase tracking-[0.24em] text-[var(--pace-neon)]">Canais</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {socialLinks.map((item) => {
               const Icon = item.icon;
@@ -56,7 +56,7 @@ export function HomeFooter() {
                   href={item.href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noreferrer" : undefined}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-2 text-sm text-white/66 transition hover:border-[var(--pace-neon)]/25 hover:text-white"
+                  className="font-heading inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-2 text-sm uppercase tracking-[0.04em] text-white/66 transition hover:border-[var(--pace-neon)]/25 hover:text-white"
                 >
                   <Icon className="h-4 w-4" />
                   {item.label}
@@ -67,7 +67,7 @@ export function HomeFooter() {
         </div>
       </Reveal>
 
-      <div className="mx-auto mt-4 max-w-7xl px-1 text-center text-[11px] uppercase tracking-[0.24em] text-white/36 sm:text-left">
+      <div className="font-heading mx-auto mt-4 max-w-7xl px-1 text-center text-[11px] uppercase tracking-[0.18em] text-white/36 sm:text-left">
         © 2026 The Pace Running. Todos os direitos reservados.
       </div>
     </footer>
