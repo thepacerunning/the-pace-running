@@ -79,21 +79,24 @@ export const experiences: ExperienceItem[] = [
 export const plans: PlanItem[] = [
   {
     title: "Comunidade",
-    description: "Para quem quer participar dos encontros, conhecer pessoas novas e viver a energia da The Pace.",
+    description:
+      "Entre no grupo oficial, acompanhe os encontros e conecte-se com quem vive a corrida no mesmo ritmo.",
     ctaLabel: "Entrar na comunidade",
-    href: "/nossos-links",
+    href: "https://chat.whatsapp.com/JqKADGU0NFv1CvVqDh9IPA?mode=gi_t",
   },
   {
     title: "Treinos e eventos",
-    description: "Acompanhe os próximos treinos, resenhas, ativações e movimentos presenciais da comunidade.",
+    description:
+      "Confira os próximos treinos, eventos, fotos e todos os canais oficiais da The Pace.",
     ctaLabel: "Ver nossos links",
-    href: "/nossos-links",
+    href: "https://www.thepacerunning.com.br/nossos-links",
   },
   {
-    title: "Assessorias parceiras",
-    description: "Para quem busca suporte profissional e quer evoluir com mais segurança e consistência.",
-    ctaLabel: "Conhecer assessorias",
-    href: "/nossos-links",
+    title: "Assessoria esportiva",
+    description:
+      "Treine com acompanhamento profissional e evolua com mais segurança, estratégia e consistência.",
+    ctaLabel: "Conhecer a assessoria",
+    href: "https://wa.me/5527996346095",
   },
 ];
 
