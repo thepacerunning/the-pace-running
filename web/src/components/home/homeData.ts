@@ -71,7 +71,7 @@ export const navItems: NavItem[] = [
   { href: "#sobre", label: "Sobre" },
   { href: "#beneficios", label: "Benefícios" },
   { href: "#experiencias", label: "Experiências" },
-  { href: "#planos", label: "Planos" },
+  { href: "#encontro", label: "Encontros" },
   { href: "#galeria", label: "Galeria" },
   { href: "#faq", label: "FAQ" },
 ];

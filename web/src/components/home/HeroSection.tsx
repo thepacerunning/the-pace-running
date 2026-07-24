@@ -7,6 +7,7 @@ type HeroSectionProps = {
 };
 
 const editorialTags = ["Community", "Performance", "Culture", "Movement"];
+const COMMUNITY_URL = "https://chat.whatsapp.com/JqKADGU0NFv1CvVqDh9IPA?mode=gi_t";
 
 export function HeroSection({ image }: HeroSectionProps) {
   return (
@@ -27,7 +28,7 @@ export function HeroSection({ image }: HeroSectionProps) {
 
 function MobileHero({ image }: { image: string | null }) {
   return (
-    <div className="relative z-10 mx-auto flex min-h-[calc(100svh-5.25rem)] w-full max-w-7xl flex-col justify-center lg:hidden">
+    <div className="relative z-10 mx-auto flex min-h-[calc(100svh-5.25rem)] w-full max-w-7xl flex-col justify-center lg:hidden pt-4">
       <div className="relative mx-auto w-full max-w-[29rem]">
         <div className="pointer-events-none absolute -left-5 top-14 h-28 w-28 rounded-full bg-[rgba(172,251,1,0.1)] blur-2xl" />
         <div className="pointer-events-none absolute right-[-1.5rem] bottom-20 h-24 w-24 rounded-full bg-[rgba(172,251,1,0.08)] blur-2xl" />
@@ -61,7 +62,9 @@ function MobileHero({ image }: { image: string | null }) {
 
           <div className="mt-6 ml-[1.2rem] flex max-w-[19rem] flex-col gap-3">
             <Link
-              href="/nossos-links"
+              href={COMMUNITY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-heading inline-flex min-h-[3.35rem] items-center justify-center gap-2 rounded-full border border-[var(--pace-neon)]/55 bg-[var(--pace-neon)] px-5 py-3.5 text-sm font-semibold uppercase tracking-[0.04em] !text-black transition hover:shadow-[0_0_24px_rgba(172,251,1,0.28)] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)]"
             >
               Quero fazer parte
@@ -116,17 +119,17 @@ function MobileHero({ image }: { image: string | null }) {
 
 function DesktopHero({ image }: { image: string | null }) {
   return (
-    <div className="relative z-10 mx-auto hidden min-h-[calc(100svh-9.35rem)] max-w-7xl lg:flex lg:flex-row lg:items-center lg:justify-center lg:gap-[clamp(2rem,4vw,4rem)] xl:min-h-[calc(100svh-10rem)]">
+    <div className="relative z-10 mx-auto hidden min-h-[calc(100svh-9.35rem)] max-w-7xl lg:flex lg:flex-row lg:items-center pt-4 lg:justify-center lg:gap-[clamp(2rem,4vw,4rem)] xl:min-h-[calc(100svh-10rem)]">
       <div className="flex w-full max-w-[clamp(24rem,32vw,35rem)] flex-col pt-3">
         <div className="mb-3 flex items-center gap-3">
           <span className="font-heading inline-flex rounded-full border border-[var(--pace-neon)]/28 bg-[var(--pace-neon)]/8 px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[var(--pace-neon)]">
-            Running Club Editorial
+            Editorial Club 
           </span>
           <span className="h-px flex-1 bg-[linear-gradient(90deg,rgba(172,251,1,0.7),transparent)]" />
         </div>
 
         <p className="font-heading text-[0.62rem] uppercase tracking-[0.2em] text-white/34">
-          The Pace Running Club
+          Be strong – be patient
         </p>
 
         <h1 className="font-heading mt-3 max-w-[9ch] text-[clamp(3.1rem,11vw,6rem)] leading-[0.84] font-semibold uppercase tracking-[0.01em] text-white">
@@ -144,7 +147,9 @@ function DesktopHero({ image }: { image: string | null }) {
 
         <div className="mt-7 grid gap-3 lg:grid-cols-[max-content_max-content]">
           <Link
-            href="/nossos-links"
+            href={COMMUNITY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-heading inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--pace-neon)]/55 bg-[var(--pace-neon)] px-5 py-3 text-sm font-semibold uppercase tracking-[0.04em] !text-black transition hover:shadow-[0_0_24px_rgba(172,251,1,0.28)] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)]"
           >
             Quero fazer parte

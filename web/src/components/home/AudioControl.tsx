@@ -8,6 +8,7 @@ const DEFAULT_VOLUME = 0.2;
 
 export function AudioControl() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const hasManuallyPausedRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
@@ -59,34 +60,45 @@ export function AudioControl() {
       return;
     }
 
-    const storedPreference = window.localStorage.getItem(STORAGE_KEY);
-
-    if (storedPreference === "false") {
-      return;
-    }
-
     let activated = false;
+    const documentEvents: Array<keyof DocumentEventMap> = ["pointerdown", "touchstart", "click", "keydown"];
+    const windowEvents: Array<keyof WindowEventMap> = ["scroll", "wheel", "touchmove"];
 
-    const enableOnScroll = async () => {
-      if (activated || !audio.paused) {
+    const removeInteractionListeners = () => {
+      documentEvents.forEach((eventName) => {
+        document.removeEventListener(eventName, enableOnInteraction, true);
+      });
+
+      windowEvents.forEach((eventName) => {
+        window.removeEventListener(eventName, enableOnInteraction);
+      });
+    };
+
+    const enableOnInteraction = async () => {
+      if (activated || !audio.paused || hasManuallyPausedRef.current) {
+        return;
+      }
+
+      const started = await playAudio();
+
+      if (!started) {
         return;
       }
 
       activated = true;
-      await playAudio();
-      window.removeEventListener("scroll", enableOnScroll);
-      window.removeEventListener("wheel", enableOnScroll);
-      window.removeEventListener("touchmove", enableOnScroll);
+      removeInteractionListeners();
     };
 
-    window.addEventListener("scroll", enableOnScroll, { passive: true });
-    window.addEventListener("wheel", enableOnScroll, { passive: true });
-    window.addEventListener("touchmove", enableOnScroll, { passive: true });
+    documentEvents.forEach((eventName) => {
+      document.addEventListener(eventName, enableOnInteraction, true);
+    });
+
+    windowEvents.forEach((eventName) => {
+      window.addEventListener(eventName, enableOnInteraction, { passive: true });
+    });
 
     return () => {
-      window.removeEventListener("scroll", enableOnScroll);
-      window.removeEventListener("wheel", enableOnScroll);
-      window.removeEventListener("touchmove", enableOnScroll);
+      removeInteractionListeners();
     };
   }, []);
 
@@ -98,11 +110,13 @@ export function AudioControl() {
     }
 
     if (!audio.paused) {
+      hasManuallyPausedRef.current = true;
       audio.pause();
       window.localStorage.setItem(STORAGE_KEY, "false");
       return;
     }
 
+    hasManuallyPausedRef.current = false;
     await playAudio();
   };
 

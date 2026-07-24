@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -16,7 +17,7 @@ type LinkPageViewProps = {
 };
 
 export function LinkPageView({ page }: LinkPageViewProps) {
-  const accentColor = page.themeColor || "#E96F2F";
+  const accentColor = "var(--pace-neon)";
   const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState<ThemeMode>("dark");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -116,13 +117,30 @@ export function LinkPageView({ page }: LinkPageViewProps) {
       ? `linear-gradient(180deg, rgba(8,8,8,0.38), rgba(8,8,8,0.92)), url(${page.backgroundImage}) center/cover`
       : `linear-gradient(180deg, rgba(255,255,255,0.4), rgba(237,240,242,0.94)), url(${page.backgroundImage}) center/cover`
     : isDarkTheme
-      ? `radial-gradient(circle at top, ${accentColor}2e, transparent 28%), linear-gradient(180deg, #111111 0%, #080808 100%)`
-      : `radial-gradient(circle at top, ${accentColor}14, transparent 24%), radial-gradient(circle at bottom right, rgba(15,17,19,0.05), transparent 28%), linear-gradient(180deg, #f8fafb 0%, #edf0f2 54%, #e3e7ea 100%)`;
+      ? "radial-gradient(circle at top, rgba(172,251,1,0.16), transparent 28%), linear-gradient(180deg, #0a0a0a 0%, #050505 100%)"
+      : "radial-gradient(circle at top, rgba(172,251,1,0.08), transparent 24%), radial-gradient(circle at bottom right, rgba(15,17,19,0.04), transparent 28%), linear-gradient(180deg, #f8fafb 0%, #edf0f2 54%, #e6eaed 100%)";
   const socialEntries = ([
     ["instagram", page.socialLinks?.instagram],
     ["tiktok", page.socialLinks?.tiktok],
     ["youtube", page.socialLinks?.youtube],
   ] as const).filter(([, url]) => Boolean(url)) as Array<[SocialPlatform, string]>;
+  const sectionStyles = {
+    boxShadow: isDarkTheme ? "0 28px 80px rgba(0,0,0,0.28)" : "0 18px 40px rgba(15,17,19,0.06)",
+    background: isDarkTheme
+      ? "linear-gradient(180deg, rgba(11,11,11,0.94), rgba(7,7,7,0.98))"
+      : "linear-gradient(180deg, rgba(255,255,255,0.96), rgba(252,253,253,0.98))",
+    "--link-card-bg": isDarkTheme ? "rgba(19,19,19,0.96)" : "rgba(255,255,255,0.96)",
+    "--link-card-hover-bg": isDarkTheme
+      ? "color-mix(in srgb, rgba(19,19,19,0.96) 94%, var(--pace-neon) 6%)"
+      : "rgba(255,255,255,0.985)",
+    "--link-card-shadow": isDarkTheme ? "0 10px 22px rgba(0,0,0,0.16)" : "0 5px 12px rgba(15,17,19,0.04)",
+    "--link-card-shadow-hover": isDarkTheme
+      ? "0 14px 26px rgba(0,0,0,0.22), 0 0 0 1px rgba(155,224,0,0.1) inset"
+      : "0 10px 18px rgba(15,17,19,0.055), 0 0 0 1px rgba(155,224,0,0.08) inset",
+    "--social-surface": isDarkTheme ? "rgba(17,17,17,0.94)" : "rgba(255,255,255,0.96)",
+    "--social-shadow": isDarkTheme ? "0 10px 20px rgba(0,0,0,0.16)" : "0 6px 14px rgba(15,17,19,0.05)",
+    "--links-group-bg": isDarkTheme ? "rgba(255,255,255,0.018)" : "rgba(255,255,255,0)",
+  } as CSSProperties;
 
   return (
     <main className="relative min-h-screen overflow-hidden">
@@ -140,6 +158,7 @@ export function LinkPageView({ page }: LinkPageViewProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-hidden rounded-[1.85rem] border border-[var(--line)] bg-[var(--card)] px-4 pt-4 pb-2.5 shadow-[0_30px_80px_rgba(0,0,0,0.12)] backdrop-blur-xl sm:rounded-[2.35rem] sm:px-7 sm:pt-6 sm:pb-4"
+          style={sectionStyles}
         >
           <div className="mb-5 flex items-start justify-between gap-3 sm:mb-6">
             <ShareButton
@@ -157,11 +176,11 @@ export function LinkPageView({ page }: LinkPageViewProps) {
               className="relative mb-4 flex h-24 w-24 items-center justify-center rounded-full sm:mb-5 sm:h-32 sm:w-32"
               style={{
                 background: isDarkTheme
-                  ? `radial-gradient(circle at 30% 30%, ${accentColor}22, transparent 62%), linear-gradient(180deg, color-mix(in srgb, var(--card-strong) 94%, white 6%) 0%, var(--card) 100%)`
+                  ? "radial-gradient(circle at 30% 30%, rgba(172,251,1,0.12), transparent 62%), linear-gradient(180deg, rgba(16,16,16,1) 0%, rgba(8,8,8,1) 100%)"
                   : `radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(255,255,255,0.82) 58%, rgba(15,17,19,0.02) 100%)`,
                 boxShadow: isDarkTheme
-                  ? `0 0 0 1px ${accentColor}22 inset, 0 0 0 10px ${accentColor}0f, 0 20px 38px rgba(0,0,0,0.12)`
-                  : `0 0 0 1px rgba(15,17,19,0.08) inset, 0 0 0 9px rgba(255,255,255,0.88), 0 18px 34px rgba(15,17,19,0.08)`,
+                  ? "0 0 0 1px rgba(172,251,1,0.18) inset, 0 0 0 10px rgba(172,251,1,0.06), 0 20px 38px rgba(0,0,0,0.18)"
+                  : "0 0 0 1px rgba(15,17,19,0.08) inset, 0 0 0 9px rgba(255,255,255,0.88), 0 18px 34px rgba(15,17,19,0.08)",
               }}
             >
               <span
@@ -171,10 +190,10 @@ export function LinkPageView({ page }: LinkPageViewProps) {
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-[12px] rounded-full"
-                style={{ boxShadow: `0 0 0 1px ${accentColor}18 inset` }}
+                style={{ boxShadow: "0 0 0 1px rgba(172,251,1,0.14) inset" }}
               />
               {page.logo ? (
-                <div className="relative z-[1] h-[68px] w-[68px] overflow-hidden rounded-full bg-[var(--card-strong)] shadow-[0_10px_22px_rgba(0,0,0,0.12)] sm:h-[92px] sm:w-[92px]">
+                <div className="relative z-[1] h-[76px] w-[76px] overflow-hidden rounded-full bg-[var(--card-strong)] shadow-[0_10px_22px_rgba(0,0,0,0.12)] sm:h-[102px] sm:w-[102px]">
                   <Image
                     src={page.logo}
                     alt={page.title}
@@ -190,14 +209,14 @@ export function LinkPageView({ page }: LinkPageViewProps) {
               )}
             </div>
 
-            <p className="mb-2.5 text-[11px] uppercase tracking-[0.34em] text-[var(--muted)] sm:text-xs">
+            <p className="font-heading mb-2.5 text-[11px] uppercase tracking-[0.34em] text-[var(--pace-neon)] sm:text-xs">
               {page.subtitle || "Running Club"}
             </p>
-            <h1 className="font-[var(--font-display)] text-[1.3rem] uppercase tracking-[0.08em] text-[var(--foreground)] sm:text-[1.9rem]">
+            <h1 className="font-heading text-[1.3rem] font-semibold uppercase tracking-[0.08em] text-[var(--foreground)] sm:text-[1.9rem]">
               {page.title}
             </h1>
             {page.description ? (
-              <p className="mt-2.5 max-w-xl text-sm leading-6 text-[var(--muted)] sm:mt-3 sm:text-base sm:leading-7">
+              <p className="font-body mt-2.5 max-w-xl text-sm leading-6 text-[var(--muted)] sm:mt-3 sm:text-base sm:leading-7">
                 {page.description}
               </p>
             ) : null}
@@ -212,8 +231,10 @@ export function LinkPageView({ page }: LinkPageViewProps) {
                     rel="noopener noreferrer"
                     aria-label={`Abrir ${platform}`}
                     title={`Abrir ${platform}`}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card-strong)] text-[var(--foreground)] shadow-[0_8px_18px_rgba(0,0,0,0.08)] transition hover:-translate-y-0.5 hover:border-[color:var(--foreground)]/22 hover:bg-[var(--card)]"
-                    style={{ boxShadow: `0 0 0 1px ${accentColor}18 inset` }}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--social-surface)] text-[var(--foreground)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] motion-reduce:transform-none [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[var(--pace-neon)]/45 [@media(hover:hover)]:hover:bg-[color:color-mix(in_srgb,var(--social-surface)_90%,var(--pace-neon)_10%)] [@media(hover:hover)]:hover:text-[var(--pace-neon)]"
+                    style={{
+                      boxShadow: "var(--social-shadow), 0 0 0 1px rgba(255,255,255,0.04) inset",
+                    }}
                   >
                     <SocialIcon platform={platform} className="h-[18px] w-[18px]" />
                   </a>
@@ -222,7 +243,12 @@ export function LinkPageView({ page }: LinkPageViewProps) {
             ) : null}
           </div>
 
-          <div className="space-y-2.5 rounded-[1.45rem] bg-[var(--card-strong)]/30 p-1.5 sm:space-y-3 sm:rounded-[1.65rem] sm:p-2">
+          <div
+            className="space-y-2.5 rounded-[1.45rem] p-1.5 sm:space-y-3 sm:rounded-[1.65rem] sm:p-2"
+            style={{
+              background: "var(--links-group-bg)",
+            }}
+          >
             {page.links.map((link) => (
               <LinkButton
                 key={`${page.slug}-${link.label}`}

@@ -42,12 +42,13 @@ export function LinkButton({ link, accentColor, onShare, shareBusy = false }: Li
             openLink();
           }
         }}
-        className="flex min-h-[68px] min-w-0 cursor-pointer items-center rounded-[1.35rem] border border-[var(--line)] bg-[var(--card-strong)] px-3 py-2 text-[var(--foreground)] shadow-[0_8px_18px_rgba(0,0,0,0.05)] backdrop-blur-xl transition hover:border-[color:var(--foreground)]/24 hover:bg-[var(--card)] sm:min-h-[74px] sm:px-4 sm:py-2.5"
+        className="flex min-h-[68px] min-w-0 cursor-pointer items-center rounded-[1.35rem] border border-[var(--line)] bg-[var(--link-card-bg)] px-3 py-2 text-[var(--foreground)] backdrop-blur-xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] motion-reduce:transform-none [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[var(--pace-neon)]/42 [@media(hover:hover)]:hover:bg-[var(--link-card-hover-bg)] [@media(hover:hover)]:hover:shadow-[var(--link-card-shadow-hover)] sm:min-h-[74px] sm:px-4 sm:py-2.5"
+        style={{ boxShadow: "var(--link-card-shadow)" }}
       >
-        <span className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+        <span className="flex min-w-0 flex-1 items-center gap-3.5 sm:gap-4">
           <span
             className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[0.9rem] border border-[var(--line)] bg-[var(--card)] sm:h-12 sm:w-12"
-            style={{ boxShadow: `inset 0 0 0 1px ${accentColor}20` }}
+            style={{ boxShadow: "inset 0 0 0 1px rgba(172,251,1,0.14)" }}
           >
             {link.imageUrl ? (
               <Image
@@ -65,18 +66,18 @@ export function LinkButton({ link, accentColor, onShare, shareBusy = false }: Li
             )}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-left text-sm font-semibold sm:text-[0.95rem]">
+            <span className="font-heading block truncate text-left text-sm font-semibold uppercase tracking-[0.03em] sm:text-[0.95rem]">
               {link.label}
             </span>
             {link.description ? (
-              <span className="mt-0.5 line-clamp-2 block text-left text-[12.5px] leading-[1.35rem] text-[var(--muted)] sm:text-sm">
+              <span className="font-body mt-0.5 line-clamp-2 block text-left text-[12.5px] leading-[1.32rem] text-[var(--muted)] sm:text-sm">
                 {link.description}
               </span>
             ) : null}
           </span>
         </span>
-        <span className="ml-3 flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <ArrowUpRight className="h-4.5 w-4.5 text-[var(--muted)] transition group-hover:text-[var(--foreground)]" />
+        <span className="ml-3 flex shrink-0 items-center gap-1.5 self-center sm:gap-2">
+          <ArrowUpRight className="h-4.5 w-4.5 text-[var(--pace-neon)] transition motion-reduce:transform-none [@media(hover:hover)]:group-hover:translate-x-0.5 [@media(hover:hover)]:group-hover:text-[var(--pace-neon)]" />
           <ShareButton
             busy={shareBusy}
             label={`Compartilhar ${link.label}`}

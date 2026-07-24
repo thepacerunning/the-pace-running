@@ -7,52 +7,120 @@ import { useEffect, useState } from "react";
 
 import { navItems } from "@/components/home/homeData";
 
+const COMMUNITY_URL = "https://chat.whatsapp.com/JqKADGU0NFv1CvVqDh9IPA?mode=gi_t";
+
 export function HomeNavbar() {
   const [open, setOpen] = useState(false);
   const [activeHash, setActiveHash] = useState("#inicio");
 
   useEffect(() => {
-    if (!window.matchMedia("(min-width: 1024px)").matches) {
-      return;
-    }
-
-    const sections = navItems
-      .map((item) => document.querySelector(item.href))
-      .filter((section): section is HTMLElement => section instanceof HTMLElement);
-
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    let observer: IntersectionObserver | null = null;
     let frame = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (!visible?.target.id) {
-          return;
-        }
-
-        const nextHash = `#${visible.target.id}`;
-
-        if (frame) {
-          window.cancelAnimationFrame(frame);
-        }
-
-        frame = window.requestAnimationFrame(() => {
-          setActiveHash((current) => (current === nextHash ? current : nextHash));
-        });
-      },
-      { threshold: [0.45], rootMargin: "-15% 0px -55% 0px" },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    return () => {
+    const updateActiveHash = (nextHash: string) => {
       if (frame) {
         window.cancelAnimationFrame(frame);
       }
 
-      observer.disconnect();
+      frame = window.requestAnimationFrame(() => {
+        setActiveHash((current) => (current === nextHash ? current : nextHash));
+      });
+    };
+
+    const destroyObserver = () => {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+    };
+
+    const setupObserver = () => {
+      destroyObserver();
+
+      if (!mediaQuery.matches) {
+        return;
+      }
+
+      const sections = navItems
+        .map((item) => document.querySelector(item.href))
+        .filter((section): section is HTMLElement => section instanceof HTMLElement);
+
+      if (!sections.length) {
+        return;
+      }
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => {
+              const aTop = Math.abs(a.boundingClientRect.top);
+              const bTop = Math.abs(b.boundingClientRect.top);
+
+              if (aTop !== bTop) {
+                return aTop - bTop;
+              }
+
+              return b.intersectionRatio - a.intersectionRatio;
+            })[0];
+
+          if (!visible?.target.id) {
+            return;
+          }
+
+          updateActiveHash(`#${visible.target.id}`);
+        },
+        {
+          threshold: [0.2, 0.35, 0.5, 0.7],
+          rootMargin: "-18% 0px -56% 0px",
+        },
+      );
+
+      sections.forEach((section) => observer?.observe(section));
+    };
+
+    const syncFromLocation = () => {
+      if (window.location.hash) {
+        updateActiveHash(window.location.hash);
+        return;
+      }
+
+      const firstSection = document.querySelector<HTMLElement>("#inicio");
+      if (firstSection) {
+        updateActiveHash("#inicio");
+      }
+    };
+
+    setupObserver();
+    syncFromLocation();
+
+    const handleMediaChange = () => {
+      setupObserver();
+      syncFromLocation();
+    };
+
+    const handleHashChange = () => syncFromLocation();
+
+    if (typeof mediaQuery.addEventListener === "function") {
+      mediaQuery.addEventListener("change", handleMediaChange);
+    } else {
+      mediaQuery.addListener(handleMediaChange);
+    }
+
+    window.addEventListener("hashchange", handleHashChange);
+
+    return () => {
+      destroyObserver();
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+      }
+      if (typeof mediaQuery.removeEventListener === "function") {
+        mediaQuery.removeEventListener("change", handleMediaChange);
+      } else {
+        mediaQuery.removeListener(handleMediaChange);
+      }
+      window.removeEventListener("hashchange", handleHashChange);
     };
   }, []);
 
@@ -136,7 +204,9 @@ export function HomeNavbar() {
 
         <div className="flex items-center gap-3">
           <Link
-            href="/nossos-links"
+            href={COMMUNITY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-heading hidden cursor-pointer rounded-full border border-[var(--pace-neon)]/55 bg-[var(--pace-neon)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.04em] !text-black transition hover:-translate-y-0.5 hover:shadow-[0_0_22px_rgba(155,224,0,0.28)] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] sm:inline-flex"
           >
             Quero fazer parte
@@ -174,11 +244,13 @@ export function HomeNavbar() {
                 </Link>
               );
             })}
-            <Link
-              href="/nossos-links"
-              onClick={() => setOpen(false)}
-              className="font-heading mt-2 cursor-pointer rounded-2xl border border-[var(--pace-neon)]/55 bg-[var(--pace-neon)] px-4 py-3 text-sm font-semibold uppercase tracking-[0.04em] !text-black"
-            >
+              <Link
+                href={COMMUNITY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="font-heading mt-2 cursor-pointer rounded-2xl border border-[var(--pace-neon)]/55 bg-[var(--pace-neon)] px-4 py-3 text-sm font-semibold uppercase tracking-[0.04em] !text-black"
+              >
               Quero fazer parte
             </Link>
           </nav>
