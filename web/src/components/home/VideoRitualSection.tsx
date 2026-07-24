@@ -1,6 +1,9 @@
+import Image from "next/image";
+
 import { Reveal } from "@/components/home/Reveal";
 
 const VIDEO_SRC = "/videos/the-pace-running-ritual.mp4";
+const VIDEO_POSTER = "/images/the_pace_eventos/paisagem/IMG_9337.jpg";
 
 export function VideoRitualSection() {
   return (
@@ -9,13 +12,23 @@ export function VideoRitualSection() {
       className="relative isolate overflow-hidden bg-[#050505]"
     >
       <div className="relative min-h-[60svh] overflow-hidden sm:min-h-[32rem] lg:min-h-[76vh] xl:min-h-[82vh]">
+        <div className="absolute inset-0 sm:hidden">
+          <Image
+            src={VIDEO_POSTER}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center grayscale contrast-[1.04] brightness-[0.76]"
+          />
+        </div>
         <video
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
-          className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+          preload="none"
+          poster={VIDEO_POSTER}
+          className="absolute inset-0 hidden h-full w-full object-cover motion-reduce:hidden sm:block"
         >
           <source src={VIDEO_SRC} type="video/mp4" />
         </video>

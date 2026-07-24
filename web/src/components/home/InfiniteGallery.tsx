@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
@@ -19,9 +19,6 @@ type InfiniteGalleryProps = {
 };
 
 export function InfiniteGallery({ items }: InfiniteGalleryProps) {
-  const scrollerRef = useRef<HTMLDivElement | null>(null);
-  const resumeTimeoutRef = useRef<number | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -33,62 +30,6 @@ export function InfiniteGallery({ items }: InfiniteGalleryProps) {
 
     return () => mediaQuery.removeEventListener("change", update);
   }, []);
-
-  useEffect(() => {
-    const scroller = scrollerRef.current;
-
-    if (!scroller) {
-      return;
-    }
-
-    const cards = Array.from(scroller.querySelectorAll<HTMLElement>("[data-gallery-card]"));
-
-    if (!cards.length) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const mostVisible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (!mostVisible) {
-          return;
-        }
-
-        const index = Number((mostVisible.target as HTMLElement).dataset.index ?? "0");
-        setActiveIndex(index);
-      },
-      {
-        root: scroller,
-        threshold: [0.45, 0.6, 0.75],
-        rootMargin: "0px -16% 0px -16%",
-      },
-    );
-
-    cards.forEach((card) => observer.observe(card));
-
-    return () => observer.disconnect();
-  }, [items]);
-
-  useEffect(() => {
-    return () => {
-      if (resumeTimeoutRef.current) {
-        window.clearTimeout(resumeTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  const pauseTemporarily = () => {
-    if (resumeTimeoutRef.current) {
-      window.clearTimeout(resumeTimeoutRef.current);
-    }
-
-    resumeTimeoutRef.current = window.setTimeout(() => {
-      resumeTimeoutRef.current = null;
-    }, 1800);
-  };
 
   return (
     <div className="relative">
@@ -118,21 +59,9 @@ export function InfiniteGallery({ items }: InfiniteGalleryProps) {
         </div>
       </div>
 
-      <div
-        ref={scrollerRef}
-        onTouchStart={pauseTemporarily}
-        onTouchMove={pauseTemporarily}
-        onScroll={pauseTemporarily}
-        className="scroll-snap-x flex gap-3 overflow-x-auto pb-2 lg:hidden"
-      >
-        {items.map((item, index) => (
-          <GalleryCard
-            key={item.eyebrow}
-            item={item}
-            active={activeIndex === index}
-            mobile
-            index={index}
-          />
+      <div className="scroll-snap-x flex gap-3 overflow-x-auto pb-2 lg:hidden">
+        {items.map((item) => (
+          <GalleryCard key={item.eyebrow} item={item} active mobile />
         ))}
       </div>
 
@@ -154,14 +83,12 @@ function GalleryCard({
   duplicate = false,
   desktop = false,
   mobile = false,
-  index,
 }: {
   item: GalleryFrame;
   active: boolean;
   duplicate?: boolean;
   desktop?: boolean;
   mobile?: boolean;
-  index?: number;
 }) {
   const interactive = Boolean(item.href);
   const Wrapper = interactive ? "a" : "div";
@@ -176,7 +103,6 @@ function GalleryCard({
             "aria-label": `Abrir galeria ${item.title}${item.highlight ? ` ${item.highlight}` : ""} em nova aba`,
           }
         : {})}
-      {...(mobile ? { "data-gallery-card": true, "data-index": index } : {})}
       {...(duplicate ? { "aria-hidden": true, tabIndex: -1 } : {})}
       className={`group relative shrink-0 overflow-hidden border border-white/8 bg-white/[0.03] shadow-[0_18px_50px_rgba(0,0,0,0.24)] ${
         mobile

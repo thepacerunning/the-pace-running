@@ -69,8 +69,8 @@ export function BenefitsSection() {
       className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#040404_0%,#050505_38%,#030303_100%)]" />
-      <div className="pointer-events-none absolute left-[-6rem] top-20 h-44 w-44 rounded-full bg-[rgba(172,251,1,0.08)] blur-3xl" />
-      <div className="pointer-events-none absolute right-[-8rem] bottom-16 h-56 w-56 rounded-full bg-[rgba(172,251,1,0.06)] blur-3xl" />
+      <div className="pointer-events-none absolute left-[-6rem] top-20 hidden h-44 w-44 rounded-full bg-[rgba(172,251,1,0.08)] blur-3xl sm:block" />
+      <div className="pointer-events-none absolute right-[-8rem] bottom-16 hidden h-56 w-56 rounded-full bg-[rgba(172,251,1,0.06)] blur-3xl sm:block" />
 
       <div className="relative mx-auto max-w-7xl">
         <div className="pointer-events-none absolute inset-y-0 right-[2%] hidden w-[35%] items-start justify-end overflow-hidden xl:flex">

@@ -1,5 +1,20 @@
 import type { Metadata } from "next";
+import { Archivo, Chakra_Petch } from "next/font/google";
 import "./globals.css";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-archivo",
+});
+
+const chakraPetch = Chakra_Petch({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  variable: "--font-chakra-petch",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://thepacerunning.com.br"),
@@ -29,7 +44,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
-      <body className="antialiased">
+      <body className={`${archivo.variable} ${chakraPetch.variable} antialiased`}>
         <div className="grain" />
         {children}
       </body>

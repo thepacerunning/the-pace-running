@@ -1,11 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
   --font-sans: "Inter", "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
   --font-display: "Sora", "Avenir Next Condensed", "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
-  --font-body: "Archivo", "Inter", "Segoe UI", "Helvetica Neue", sans-serif;
-  --font-heading: "Chakra Petch", "Inter", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-body: var(--font-archivo), "Inter", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-heading: var(--font-chakra-petch), "Inter", "Segoe UI", "Helvetica Neue", sans-serif;
   --pace-neon: #9be000;
   --pace-neon-strong: #9be000;
   --pace-black: #050505;
@@ -213,5 +212,15 @@ img {
     animation: none;
     transform: none;
     opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .grain {
+    display: none;
+  }
+
+  .audio-bars-active span {
+    animation: none;
   }
 }

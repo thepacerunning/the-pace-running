@@ -22,8 +22,8 @@ export function AboutSection() {
       className="relative overflow-hidden px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
     >
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#050505_0%,#071000_14%,#0b1603_42%,#0a1403_62%,#050505_100%)]" />
-      <div className="pointer-events-none absolute left-[-16%] top-[18%] h-[24rem] w-[52rem] bg-[radial-gradient(circle_at_left,rgba(172,251,1,0.1),transparent_58%)] opacity-70 blur-3xl sm:top-[20%] sm:opacity-80 lg:h-[26rem] lg:w-[58rem]" />
-      <div className="pointer-events-none absolute inset-x-[8%] top-[34%] h-[10rem] bg-[radial-gradient(circle_at_center,rgba(172,251,1,0.06),transparent_70%)] blur-3xl sm:top-[36%] lg:top-[38%]" />
+      <div className="pointer-events-none absolute left-[-16%] top-[18%] hidden h-[24rem] w-[52rem] bg-[radial-gradient(circle_at_left,rgba(172,251,1,0.1),transparent_58%)] opacity-70 blur-3xl sm:top-[20%] sm:block sm:opacity-80 lg:h-[26rem] lg:w-[58rem]" />
+      <div className="pointer-events-none absolute inset-x-[8%] top-[34%] hidden h-[10rem] bg-[radial-gradient(circle_at_center,rgba(172,251,1,0.06),transparent_70%)] blur-3xl sm:top-[36%] sm:block lg:top-[38%]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,rgba(5,5,5,0),#050505_88%)] sm:h-32" />
 
       <div className="relative mx-auto max-w-7xl">

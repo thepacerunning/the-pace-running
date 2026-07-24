@@ -8,7 +8,7 @@ export function ManifestoSection() {
     >
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#050505_0%,#060606_48%,#040404_100%)]" />
       <div className="pointer-events-none absolute right-[6%] top-8 hidden h-8 w-[8.25rem] bg-[repeating-conic-gradient(from_0deg,rgba(172,251,1,0.78)_0deg_90deg,transparent_90deg_180deg)] bg-[length:12px_12px] opacity-70 lg:block" />
-      <div className="pointer-events-none absolute left-[-8rem] bottom-4 h-44 w-44 rounded-full bg-[rgba(172,251,1,0.05)] blur-3xl" />
+      <div className="pointer-events-none absolute left-[-8rem] bottom-4 hidden h-44 w-44 rounded-full bg-[rgba(172,251,1,0.05)] blur-3xl sm:block" />
 
       <div className="relative mx-auto max-w-7xl">
         <div className="grid gap-6 lg:grid-cols-[0.26fr_0.74fr] lg:gap-12 xl:gap-16">

@@ -77,7 +77,7 @@ export function AudioControl() {
           right: "max(1rem, calc(env(safe-area-inset-right, 0px) + 1rem))",
           bottom: "max(1rem, calc(env(safe-area-inset-bottom, 0px) + 1rem))",
         }}
-        className="group fixed z-[70] inline-flex cursor-pointer items-center gap-3 rounded-full border border-white/12 bg-black/55 px-4 py-3 text-white shadow-[0_18px_40px_rgba(0,0,0,0.3)] backdrop-blur-xl transition hover:border-white/20 hover:bg-black/66 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] sm:px-4.5 sm:py-3.5"
+        className="group fixed z-[70] inline-flex cursor-pointer items-center gap-3 rounded-full border border-white/12 bg-black/84 px-4 py-3 text-white shadow-[0_14px_28px_rgba(0,0,0,0.22)] transition hover:border-white/20 hover:bg-black/92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] sm:bg-black/55 sm:px-4.5 sm:py-3.5 sm:backdrop-blur-xl"
       >
         <span
           className={`audio-bars ${isPlaying ? "audio-bars-active" : ""}`}

@@ -41,7 +41,7 @@ export default async function HomePage() {
   return (
     <main className="home-page relative min-h-screen overflow-x-hidden bg-[#050505] text-white">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(155,224,0,0.14),transparent_32%)]" />
-      <div className="pointer-events-none absolute inset-x-0 top-[18rem] h-[32rem] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_58%)] blur-3xl" />
+      <div className="pointer-events-none absolute inset-x-0 top-[18rem] hidden h-[32rem] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_58%)] blur-3xl md:block" />
 
       <HomeNavbar />
 

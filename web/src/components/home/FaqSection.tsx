@@ -1,11 +1,9 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 
 import { faqs } from "@/components/home/homeData";
-import { Reveal } from "@/components/home/Reveal";
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -21,7 +19,7 @@ export function FaqSection() {
 
       <div className="relative mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[0.38fr_0.62fr] lg:gap-12 xl:gap-16">
-          <Reveal className="max-w-[28rem] lg:pt-1">
+          <div className="max-w-[28rem] lg:pt-1">
             <span className="font-heading inline-flex rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[var(--pace-neon)]">
               08 — Perguntas frequentes
             </span>
@@ -34,7 +32,7 @@ export function FaqSection() {
             <p className="font-body mt-5 max-w-[25rem] text-[0.98rem] leading-7 text-white/68 sm:text-[1.03rem]">
               Informações rápidas para você chegar, encontrar seu ritmo e viver seu primeiro encontro com a The Pace.
             </p>
-          </Reveal>
+          </div>
 
           <div className="relative lg:pl-8">
             <div className="pointer-events-none absolute inset-y-1 left-0 hidden w-px bg-[linear-gradient(180deg,rgba(172,251,1,0),rgba(172,251,1,0.26),rgba(172,251,1,0))] lg:block" />
@@ -46,8 +44,8 @@ export function FaqSection() {
             const buttonId = `faq-button-${index}`;
 
             return (
-              <Reveal key={item.question} delay={index * 0.04}>
                 <div
+                  key={item.question}
                   className={`group border-b border-white/10 transition-colors duration-200 first:border-t ${
                     open ? "bg-[linear-gradient(90deg,rgba(172,251,1,0.04),rgba(255,255,255,0.01))]" : "hover:bg-[linear-gradient(90deg,rgba(172,251,1,0.03),rgba(255,255,255,0.01))]"
                   }`}
@@ -86,40 +84,35 @@ export function FaqSection() {
                     </span>
                   </button>
 
-                  <AnimatePresence initial={false}>
-                    {open ? (
-                      <motion.div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={buttonId}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pb-5 pl-[3rem] pr-0 sm:pl-[3.4rem]">
-                          <p className="font-body max-w-[42rem] text-sm leading-7 text-white/68 sm:text-[0.96rem]">
-                            {item.answer}
-                          </p>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
+                      open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="min-h-0">
+                      <div className="pb-5 pl-[3rem] pr-0 sm:pl-[3.4rem]">
+                        <p className="font-body max-w-[42rem] text-sm leading-7 text-white/68 sm:text-[0.96rem]">
+                          {item.answer}
+                        </p>
 
-                          {item.href && item.linkLabel ? (
-                            <a
-                              href={item.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="group/link mt-4 inline-flex w-fit items-center gap-2 border-b border-white/16 pb-1 font-heading text-[0.76rem] font-semibold uppercase tracking-[0.16em] text-white/82 transition hover:border-[var(--pace-neon)]/45 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
-                            >
-                              <span>{item.linkLabel}</span>
-                              <ArrowUpRight className="h-4 w-4 text-[var(--pace-neon)] transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 motion-reduce:transform-none" />
-                            </a>
-                          ) : null}
-                        </div>
-                      </motion.div>
-                    ) : null}
-                  </AnimatePresence>
+                        {item.href && item.linkLabel ? (
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/link mt-4 inline-flex w-fit items-center gap-2 border-b border-white/16 pb-1 font-heading text-[0.76rem] font-semibold uppercase tracking-[0.16em] text-white/82 transition hover:border-[var(--pace-neon)]/45 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pace-neon)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+                          >
+                            <span>{item.linkLabel}</span>
+                            <ArrowUpRight className="h-4 w-4 text-[var(--pace-neon)] transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 motion-reduce:transform-none" />
+                          </a>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </Reveal>
             );
           })}
             </div>

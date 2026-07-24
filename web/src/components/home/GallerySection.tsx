@@ -20,7 +20,7 @@ export function GallerySection({ images }: GallerySectionProps) {
       className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#050505_0%,#060606_48%,#030303_100%)]" />
-      <div className="pointer-events-none absolute left-[-8rem] top-[18%] h-52 w-52 rounded-full bg-[rgba(172,251,1,0.06)] blur-3xl" />
+      <div className="pointer-events-none absolute left-[-8rem] top-[18%] hidden h-52 w-52 rounded-full bg-[rgba(172,251,1,0.06)] blur-3xl sm:block" />
 
       <div className="relative mx-auto max-w-7xl">
         <Reveal className="max-w-[46rem]">

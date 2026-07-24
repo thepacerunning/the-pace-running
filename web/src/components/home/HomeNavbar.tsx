@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 import { navItems } from "@/components/home/homeData";
@@ -13,9 +12,15 @@ export function HomeNavbar() {
   const [activeHash, setActiveHash] = useState("#inicio");
 
   useEffect(() => {
+    if (!window.matchMedia("(min-width: 1024px)").matches) {
+      return;
+    }
+
     const sections = navItems
       .map((item) => document.querySelector(item.href))
       .filter((section): section is HTMLElement => section instanceof HTMLElement);
+
+    let frame = 0;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -23,15 +28,32 @@ export function HomeNavbar() {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
-        if (visible?.target.id) {
-          setActiveHash(`#${visible.target.id}`);
+        if (!visible?.target.id) {
+          return;
         }
+
+        const nextHash = `#${visible.target.id}`;
+
+        if (frame) {
+          window.cancelAnimationFrame(frame);
+        }
+
+        frame = window.requestAnimationFrame(() => {
+          setActiveHash((current) => (current === nextHash ? current : nextHash));
+        });
       },
-      { threshold: [0.28, 0.48, 0.68], rootMargin: "-18% 0px -58% 0px" },
+      { threshold: [0.45], rootMargin: "-15% 0px -55% 0px" },
     );
 
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+
+    return () => {
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+      }
+
+      observer.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -40,6 +62,22 @@ export function HomeNavbar() {
     }
   }, []);
 
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [open]);
+
   const handleNavClick = (href: string) => {
     setActiveHash(href);
     setOpen(false);
@@ -47,7 +85,7 @@ export function HomeNavbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6 sm:pt-4">
-      <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-black/55 px-4 py-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:px-5 sm:py-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/10 bg-black/82 px-4 py-2.5 shadow-[0_14px_32px_rgba(0,0,0,0.26)] sm:bg-black/55 sm:px-5 sm:py-3 sm:backdrop-blur-xl">
         <Link
           href="#inicio"
           onClick={() => handleNavClick("#inicio")}
@@ -115,45 +153,37 @@ export function HomeNavbar() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
-            className="mx-auto mt-3 max-w-7xl rounded-[2rem] border border-white/10 bg-black/82 p-4 shadow-[0_30px_80px_rgba(0,0,0,0.4)] backdrop-blur-xl lg:hidden"
-          >
-            <nav className="flex flex-col gap-2">
-              {navItems.map((item) => {
-                const active = activeHash === item.href;
+      {open ? (
+        <div className="mx-auto mt-3 max-w-7xl rounded-[2rem] border border-white/10 bg-black/92 p-4 shadow-[0_18px_36px_rgba(0,0,0,0.28)] lg:hidden">
+          <nav className="flex flex-col gap-2">
+            {navItems.map((item) => {
+              const active = activeHash === item.href;
 
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => handleNavClick(item.href)}
-                    className={`font-heading rounded-2xl px-4 py-3 text-sm font-semibold uppercase tracking-[0.04em] transition ${
-                      active
-                        ? "border border-[var(--pace-neon)]/18 bg-white/10 text-white shadow-[inset_0_0_0_1px_rgba(155,224,0,0.12)]"
-                        : "text-white/72 hover:bg-white/5 hover:text-white"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-              <Link
-                href="/nossos-links"
-                onClick={() => setOpen(false)}
-                className="font-heading mt-2 cursor-pointer rounded-2xl border border-[var(--pace-neon)]/55 bg-[var(--pace-neon)] px-4 py-3 text-sm font-semibold uppercase tracking-[0.04em] !text-black"
-              >
-                Quero fazer parte
-              </Link>
-            </nav>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => handleNavClick(item.href)}
+                  className={`font-heading rounded-2xl px-4 py-3 text-sm font-semibold uppercase tracking-[0.04em] transition ${
+                    active
+                      ? "border border-[var(--pace-neon)]/18 bg-white/10 text-white shadow-[inset_0_0_0_1px_rgba(155,224,0,0.12)]"
+                      : "text-white/72 hover:bg-white/5 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <Link
+              href="/nossos-links"
+              onClick={() => setOpen(false)}
+              className="font-heading mt-2 cursor-pointer rounded-2xl border border-[var(--pace-neon)]/55 bg-[var(--pace-neon)] px-4 py-3 text-sm font-semibold uppercase tracking-[0.04em] !text-black"
+            >
+              Quero fazer parte
+            </Link>
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
 }

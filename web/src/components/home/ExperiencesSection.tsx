@@ -30,8 +30,8 @@ export function ExperiencesSection() {
       className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#050505_0%,#060606_48%,#030303_100%)]" />
-      <div className="pointer-events-none absolute right-[-10rem] top-[20%] h-56 w-56 rounded-full bg-[rgba(172,251,1,0.08)] blur-3xl" />
-      <div className="pointer-events-none absolute left-[-9rem] bottom-[12%] h-52 w-52 rounded-full bg-[rgba(172,251,1,0.05)] blur-3xl" />
+      <div className="pointer-events-none absolute right-[-10rem] top-[20%] hidden h-56 w-56 rounded-full bg-[rgba(172,251,1,0.08)] blur-3xl sm:block" />
+      <div className="pointer-events-none absolute left-[-9rem] bottom-[12%] hidden h-52 w-52 rounded-full bg-[rgba(172,251,1,0.05)] blur-3xl sm:block" />
 
       <div className="relative mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-10 xl:gap-14">
