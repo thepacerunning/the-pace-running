@@ -11,6 +11,25 @@ export function AudioControl() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
+  const playAudio = async () => {
+    const audio = audioRef.current;
+
+    if (!audio) {
+      return false;
+    }
+
+    audio.volume = DEFAULT_VOLUME;
+
+    try {
+      await audio.play();
+      window.localStorage.setItem(STORAGE_KEY, "true");
+      return true;
+    } catch {
+      setIsPlaying(false);
+      return false;
+    }
+  };
+
   useEffect(() => {
     const audio = audioRef.current;
 
@@ -33,6 +52,44 @@ export function AudioControl() {
     };
   }, []);
 
+  useEffect(() => {
+    const audio = audioRef.current;
+
+    if (!audio) {
+      return;
+    }
+
+    const storedPreference = window.localStorage.getItem(STORAGE_KEY);
+
+    if (storedPreference === "false") {
+      return;
+    }
+
+    let activated = false;
+
+    const enableOnScroll = async () => {
+      if (activated || !audio.paused) {
+        return;
+      }
+
+      activated = true;
+      await playAudio();
+      window.removeEventListener("scroll", enableOnScroll);
+      window.removeEventListener("wheel", enableOnScroll);
+      window.removeEventListener("touchmove", enableOnScroll);
+    };
+
+    window.addEventListener("scroll", enableOnScroll, { passive: true });
+    window.addEventListener("wheel", enableOnScroll, { passive: true });
+    window.addEventListener("touchmove", enableOnScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", enableOnScroll);
+      window.removeEventListener("wheel", enableOnScroll);
+      window.removeEventListener("touchmove", enableOnScroll);
+    };
+  }, []);
+
   const toggleAudio = async () => {
     const audio = audioRef.current;
 
@@ -46,15 +103,7 @@ export function AudioControl() {
       return;
     }
 
-    audio.volume = DEFAULT_VOLUME;
-    audio.load();
-
-    try {
-      await audio.play();
-      window.localStorage.setItem(STORAGE_KEY, "true");
-    } catch {
-      setIsPlaying(false);
-    }
+    await playAudio();
   };
 
   return (
