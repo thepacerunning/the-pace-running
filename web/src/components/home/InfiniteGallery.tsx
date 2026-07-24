@@ -26,9 +26,16 @@ export function InfiniteGallery({ items }: InfiniteGalleryProps) {
     const update = () => setPrefersReducedMotion(mediaQuery.matches);
 
     update();
-    mediaQuery.addEventListener("change", update);
 
-    return () => mediaQuery.removeEventListener("change", update);
+    if (typeof mediaQuery.addEventListener === "function") {
+      mediaQuery.addEventListener("change", update);
+
+      return () => mediaQuery.removeEventListener("change", update);
+    }
+
+    mediaQuery.addListener(update);
+
+    return () => mediaQuery.removeListener(update);
   }, []);
 
   return (
@@ -59,10 +66,30 @@ export function InfiniteGallery({ items }: InfiniteGalleryProps) {
         </div>
       </div>
 
-      <div className="scroll-snap-x flex gap-3 overflow-x-auto pb-2 lg:hidden">
-        {items.map((item) => (
-          <GalleryCard key={item.eyebrow} item={item} active mobile />
-        ))}
+      <div className="overflow-hidden lg:hidden">
+        <div
+          className={`gallery-marquee-mobile flex w-max [--gallery-gap:0.75rem] gap-3 ${
+            prefersReducedMotion ? "" : "gallery-marquee-single"
+          }`}
+        >
+          <div className="flex shrink-0 gap-3">
+            {items.map((item) => (
+              <GalleryCard key={item.eyebrow} item={item} active={false} mobile />
+            ))}
+          </div>
+
+          <div className="flex shrink-0 gap-3" aria-hidden="true">
+            {items.map((item) => (
+              <GalleryCard
+                key={`${item.eyebrow}-mobile-duplicate`}
+                item={item}
+                active={false}
+                duplicate
+                mobile
+              />
+            ))}
+          </div>
+        </div>
       </div>
 
       <div
@@ -124,9 +151,7 @@ function GalleryCard({
           }
           className={`object-cover transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             mobile
-              ? active
-                ? "grayscale-0 scale-[1.02]"
-                : "grayscale brightness-[0.9]"
+              ? "grayscale brightness-[0.9]"
               : "grayscale brightness-[0.9] group-hover:grayscale-0 group-hover:scale-[1.03] group-focus-visible:grayscale-0 group-focus-visible:scale-[1.03]"
           }`}
         />

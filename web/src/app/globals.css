@@ -111,6 +111,10 @@ img {
   animation-play-state: paused;
 }
 
+.gallery-marquee-mobile {
+  will-change: transform;
+}
+
 .faq-rotate {
   animation: pace-rotate 22s linear infinite;
   transform-origin: center;
@@ -222,5 +226,9 @@ img {
 
   .audio-bars-active span {
     animation: none;
+  }
+
+  .gallery-marquee-single {
+    animation-duration: 24s;
   }
 }

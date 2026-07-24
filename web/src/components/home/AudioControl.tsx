@@ -27,16 +27,6 @@ export function AudioControl() {
     audio.addEventListener("play", handlePlay);
     audio.addEventListener("pause", handlePause);
 
-    const storedPreference = window.localStorage.getItem(STORAGE_KEY);
-
-    if (storedPreference === "false") {
-      setIsPlaying(false);
-    } else {
-      void audio.play().catch(() => {
-        setIsPlaying(false);
-      });
-    }
-
     return () => {
       audio.removeEventListener("play", handlePlay);
       audio.removeEventListener("pause", handlePause);
@@ -57,6 +47,7 @@ export function AudioControl() {
     }
 
     audio.volume = DEFAULT_VOLUME;
+    audio.load();
 
     try {
       await audio.play();

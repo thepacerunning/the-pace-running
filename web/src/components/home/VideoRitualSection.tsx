@@ -12,7 +12,7 @@ export function VideoRitualSection() {
       className="relative isolate overflow-hidden bg-[#050505]"
     >
       <div className="relative min-h-[60svh] overflow-hidden sm:min-h-[32rem] lg:min-h-[76vh] xl:min-h-[82vh]">
-        <div className="absolute inset-0 sm:hidden">
+        <div className="absolute inset-0">
           <Image
             src={VIDEO_POSTER}
             alt=""
@@ -26,9 +26,9 @@ export function VideoRitualSection() {
           muted
           loop
           playsInline
-          preload="none"
+          preload="metadata"
           poster={VIDEO_POSTER}
-          className="absolute inset-0 hidden h-full w-full object-cover motion-reduce:hidden sm:block"
+          className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
         >
           <source src={VIDEO_SRC} type="video/mp4" />
         </video>

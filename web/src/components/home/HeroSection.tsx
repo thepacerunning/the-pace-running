@@ -34,11 +34,11 @@ function MobileHero({ image }: { image: string | null }) {
 
         <div className="relative px-4">
           <span className="font-heading inline-flex rounded-full border border-[var(--pace-neon)]/30 bg-[var(--pace-neon)]/10 px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[var(--pace-neon)]">
-            Running Club Editorial
+            Editorial Club
           </span>
 
           <p className="font-heading mt-4 text-[0.62rem] uppercase tracking-[0.18em] text-white/36">
-            The Pace Running Club
+            Be strong – be patient
           </p>
 
           <div className="mt-5 flex items-start gap-4">
