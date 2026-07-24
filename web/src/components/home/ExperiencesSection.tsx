@@ -37,7 +37,7 @@ export function ExperiencesSection() {
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-10 xl:gap-14">
           <Reveal className="relative z-10 flex max-w-[34rem] flex-col items-start">
             <span className="font-heading inline-flex rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[var(--pace-neon)]">
-              03 — Experiências
+              04 — Experiências
             </span>
 
             <h2 className="font-heading mt-5 text-[clamp(2.15rem,7vw,4.2rem)] uppercase leading-[0.92] tracking-[0.03em] text-white">

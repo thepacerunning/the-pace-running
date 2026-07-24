@@ -1,69 +1,49 @@
-"use client";
-
-import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-
-import { manifestoQuotes } from "@/components/home/homeData";
 import { Reveal } from "@/components/home/Reveal";
 
 export function ManifestoSection() {
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const imageY = useTransform(scrollYProgress, [0.2, 0.55], reduceMotion ? [0, 0] : [36, -20]);
-
   return (
-    <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <div className="mx-auto max-w-7xl overflow-hidden rounded-[2.25rem] border border-white/10 bg-[radial-gradient(circle_at_top,rgba(155,224,0,0.12),transparent_30%),linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.03))] p-6 shadow-[0_24px_90px_rgba(0,0,0,0.28)] sm:p-8 lg:p-10">
-        <Reveal className="max-w-3xl">
-          <p className="font-heading text-[0.68rem] uppercase tracking-[0.24em] text-[var(--pace-neon)]">Manifesto</p>
-          <h2 className="font-heading mt-4 text-3xl uppercase tracking-[0.06em] text-white sm:text-4xl lg:text-[3.3rem]">
-            A corrida como ponto de partida.
-          </h2>
-        </Reveal>
+    <section
+      id="manifesto"
+      className="relative overflow-hidden px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16"
+    >
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#050505_0%,#060606_48%,#040404_100%)]" />
+      <div className="pointer-events-none absolute right-[6%] top-8 hidden h-8 w-[8.25rem] bg-[repeating-conic-gradient(from_0deg,rgba(172,251,1,0.78)_0deg_90deg,transparent_90deg_180deg)] bg-[length:12px_12px] opacity-70 lg:block" />
+      <div className="pointer-events-none absolute left-[-8rem] bottom-4 h-44 w-44 rounded-full bg-[rgba(172,251,1,0.05)] blur-3xl" />
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-[1fr_0.92fr]">
-          <div className="space-y-4">
-            <Reveal className="rounded-[1.8rem] border border-white/8 bg-black/26 p-6">
-              <p className="font-body text-base leading-8 text-white/72 sm:text-lg">
-                A The Pace acredita que correr junto muda a forma como a gente ocupa a cidade, fortalece vínculos e cria novas narrativas para o cotidiano. Não é só sobre pace, planilha ou performance. É sobre presença, constância e pertencimento.
+      <div className="relative mx-auto max-w-7xl">
+        <div className="grid gap-6 lg:grid-cols-[0.26fr_0.74fr] lg:gap-12 xl:gap-16">
+          <Reveal className="flex items-start lg:pt-2">
+            <div className="flex items-start gap-4">
+              <span className="font-heading inline-flex rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[var(--pace-neon)]">
+                01 — Manifesto
+              </span>
+              <span className="mt-3 hidden h-px w-14 bg-[linear-gradient(90deg,rgba(172,251,1,0.55),transparent)] sm:block" />
+            </div>
+          </Reveal>
+
+          <div className="max-w-[44rem]">
+            <Reveal>
+              <h2 className="font-heading text-[clamp(2rem,5.2vw,3.8rem)] uppercase leading-[0.94] tracking-[0.03em] text-white">
+                <span className="block">A corrida é o começo.</span>
+                <span className="mt-2 block text-[var(--pace-neon)]">
+                  As conexões levam a gente além.
+                </span>
+              </h2>
+            </Reveal>
+
+            <Reveal delay={0.06} className="mt-5 max-w-[42rem]">
+              <p className="font-body text-[0.98rem] leading-7 text-white/68 sm:text-[1.03rem]">
+                A The Pace nasceu para reunir pessoas que enxergam a corrida como algo maior que ritmo e distância. Cada encontro fortalece vínculos, compartilha histórias e transforma o caminho.
               </p>
             </Reveal>
 
-            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
-              {manifestoQuotes.map((quote, index) => (
-                <Reveal
-                  key={quote}
-                  delay={index * 0.03}
-                  duration={0.48}
-                  className="rounded-[1.6rem] border border-white/8 bg-white/[0.04] p-5"
-                >
-                  <p className="font-heading text-[1.15rem] uppercase tracking-[0.06em] text-white/90">
-                    {quote}
-                  </p>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal delay={0.1} className="mt-7 border-t border-white/10 pt-5">
+              <p className="font-heading max-w-[40rem] text-[1rem] uppercase leading-[1.25] tracking-[0.08em] text-white/84 sm:text-[1.1rem]">
+                <span className="text-white/84">Cada pessoa tem seu ritmo.</span>{" "}
+                <span className="text-[var(--pace-neon)]">Ninguém corre sozinho.</span>
+              </p>
+            </Reveal>
           </div>
-
-          <Reveal direction="scale" className="overflow-hidden rounded-[2rem] border border-white/10 bg-black/20 shadow-[0_24px_80px_rgba(0,0,0,0.24)]">
-            <motion.div style={{ y: imageY }} className="relative min-h-[20rem] sm:min-h-[28rem]">
-              <Image
-                src="/images/the_pace_eventos/paisagem/DSC_0866.jpg"
-                alt="Comunidade The Pace em encontro ao ar livre"
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,8,0.18),rgba(8,8,8,0.34)_42%,rgba(8,8,8,0.82)_100%)]" />
-              <div className="absolute inset-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]" />
-              <div className="absolute left-6 top-6 h-24 w-24 rounded-full bg-[var(--pace-neon)]/12 blur-3xl" />
-              <div className="absolute bottom-0 p-6 sm:p-7">
-                <p className="font-heading max-w-sm text-[1.2rem] uppercase tracking-[0.06em] text-white sm:text-[1.45rem]">
-                  A corrida abre o caminho. As conexões fazem o resto.
-                </p>
-              </div>
-            </motion.div>
-          </Reveal>
         </div>
       </div>
     </section>

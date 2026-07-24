@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     default: "The Pace Running",
     template: "%s | The Pace Running",
   },
-  description: "Running club editorial experience with Sanity CMS.",
+  description: "Experiência editorial de running club da The Pace.",
 };
 
 export default function RootLayout({

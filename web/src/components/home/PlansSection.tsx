@@ -45,7 +45,7 @@ export function PlansSection() {
         <div className="grid gap-8 lg:grid-cols-[0.4fr_0.6fr] lg:gap-12 xl:gap-16">
           <Reveal className="max-w-[28rem] lg:pt-1">
             <span className="font-heading inline-flex rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[var(--pace-neon)]">
-              04 — Como participar
+              05 — Como participar
             </span>
 
             <h2 className="font-heading mt-5 text-[clamp(2rem,6vw,4.35rem)] uppercase leading-[0.94] tracking-[0.03em] text-white">

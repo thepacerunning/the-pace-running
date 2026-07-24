@@ -6,7 +6,7 @@ const mockPages: LinkPage[] = [
   {
     title: "The Pace Links",
     slug: "links",
-    subtitle: "Editorial picks",
+    subtitle: "Seleção editorial",
     description: "Entradas principais do universo The Pace com curadoria visual e editorial.",
     themeColor: "#E96F2F",
     isActive: true,
@@ -19,14 +19,14 @@ const mockPages: LinkPage[] = [
       {
         label: "Instagram",
         url: "https://instagram.com",
-        description: "Bastidores, drop de conteudo e comunidade.",
+        description: "Bastidores, drop de conteúdo e comunidade.",
         isActive: true,
         order: 1,
       },
       {
         label: "Clube de corrida",
         url: "/club",
-        description: "Treinos, encontros e calendario.",
+        description: "Treinos, encontros e calendário.",
         isActive: true,
         order: 2,
       },
@@ -42,8 +42,8 @@ const mockPages: LinkPage[] = [
   {
     title: "The Pace Club",
     slug: "club",
-    subtitle: "Community running",
-    description: "Uma pagina dedicada ao clube, aos encontros e ao ritmo coletivo.",
+    subtitle: "Corrida em comunidade",
+    description: "Uma página dedicada ao clube, aos encontros e ao ritmo coletivo.",
     themeColor: "#B8FF6A",
     isActive: true,
     socialLinks: {
@@ -53,14 +53,14 @@ const mockPages: LinkPage[] = [
       {
         label: "Agenda de treinos",
         url: "https://example.com/agenda",
-        description: "Confira os proximos encontros.",
+        description: "Confira os próximos encontros.",
         isActive: true,
         order: 1,
       },
       {
         label: "Local de encontro",
         url: "https://maps.google.com",
-        description: "Mapa e horario.",
+        description: "Mapa e horário.",
         isActive: true,
         order: 2,
       },
@@ -69,8 +69,8 @@ const mockPages: LinkPage[] = [
   {
     title: "The Pace Assessoria",
     slug: "acessoria",
-    subtitle: "Training direction",
-    description: "Base provisoria para a pagina de assessoria esportiva.",
+    subtitle: "Treino orientado",
+    description: "Base provisória para a página de assessoria esportiva.",
     themeColor: "#7FDBFF",
     isActive: true,
     socialLinks: {
@@ -81,7 +81,7 @@ const mockPages: LinkPage[] = [
       {
         label: "Conhecer planos",
         url: "https://example.com/planos",
-        description: "Opcoes de acompanhamento.",
+        description: "Opções de acompanhamento.",
         isActive: true,
         order: 1,
       },

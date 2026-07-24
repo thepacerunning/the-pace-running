@@ -8,16 +8,16 @@ export default function NotFound() {
           404
         </p>
         <h1 className="mb-4 font-[var(--font-display)] text-3xl uppercase tracking-[0.12em]">
-          Pagina nao encontrada
+          Página não encontrada
         </h1>
         <p className="mb-8 text-sm leading-6 text-[var(--muted)]">
-          O slug informado nao existe, esta inativo ou ainda nao foi publicado.
+          O slug informado não existe, está inativo ou ainda não foi publicado.
         </p>
         <Link
           href="/"
           className="inline-flex items-center rounded-full border border-[var(--line)] px-6 py-3 text-xs uppercase tracking-[0.24em] transition hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
         >
-          Voltar para inicio
+          Voltar para início
         </Link>
       </section>
     </main>

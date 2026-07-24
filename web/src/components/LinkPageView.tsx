@@ -68,7 +68,7 @@ export function LinkPageView({ page }: LinkPageViewProps) {
         await navigator.clipboard.writeText(payload.url);
         setToastMessage(successMessage);
       } catch {
-        setToastMessage("Nao foi possivel compartilhar agora.");
+        setToastMessage("Não foi possível compartilhar agora.");
       }
     }
   };
@@ -82,7 +82,7 @@ export function LinkPageView({ page }: LinkPageViewProps) {
           text: page.description || page.subtitle || page.title,
           url: window.location.href,
         },
-        "Link da pagina copiado",
+        "Link da página copiado",
       );
     } finally {
       setBusyShareTarget(null);
@@ -146,7 +146,7 @@ export function LinkPageView({ page }: LinkPageViewProps) {
               busy={busyShareTarget === "page"}
               compact
               shareIcon
-              label="Compartilhar pagina"
+              label="Compartilhar página"
               onClick={() => void handlePageShare()}
             />
             <ThemeToggle mounted={mounted} theme={theme} onToggle={toggleTheme} />

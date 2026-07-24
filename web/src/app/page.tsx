@@ -12,6 +12,7 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { HomeFooter } from "@/components/home/HomeFooter";
 import { HomeNavbar } from "@/components/home/HomeNavbar";
 import { ManifestoSection } from "@/components/home/ManifestoSection";
+import { MeetingPointSection } from "@/components/home/MeetingPointSection";
 import { PlansSection } from "@/components/home/PlansSection";
 import { VideoRitualSection } from "@/components/home/VideoRitualSection";
 import { galleryItems, heroImage } from "@/components/home/homeData";
@@ -45,12 +46,13 @@ export default async function HomePage() {
       <HomeNavbar />
 
       <HeroSection image={availableHeroImage[0] ?? null} />
+      <ManifestoSection />
       <AboutSection />
       <BenefitsSection />
       <VideoRitualSection />
       <ExperiencesSection />
       <PlansSection />
-      <ManifestoSection />
+      <MeetingPointSection />
       <GallerySection images={availableGalleryImages} />
       <FaqSection />
       <FinalCtaSection />

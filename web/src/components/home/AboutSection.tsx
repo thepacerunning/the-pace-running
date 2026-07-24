@@ -3,11 +3,11 @@ import { Reveal } from "@/components/home/Reveal";
 const highlights = [
   {
     title: "Treinos Coletivos",
-    description: "Ritmo, constancia e presenca.",
+    description: "Ritmo, constância e presença.",
   },
   {
-    title: "Conexao Real",
-    description: "Pessoas, historias e energia compartilhada.",
+    title: "Conexão Real",
+    description: "Pessoas, histórias e energia compartilhada.",
   },
   {
     title: "A Cidade Como Pista",
@@ -39,7 +39,7 @@ export function AboutSection() {
                 <span className="hidden sm:block">Uma comunidade em movimento.</span>
               </h2>
               <p className="font-body mt-6 max-w-[34rem] text-sm leading-7 text-white/72 sm:mt-5 sm:text-base">
-                Muito mais que corrida: encontros, treinos e experiencias que conectam pessoas pela cidade.
+                Muito mais que corrida: encontros, treinos e experiências que conectam pessoas pela cidade.
               </p>
             </Reveal>
 
